@@ -1,0 +1,6 @@
+{
+  "name": "Toink Admin",
+  "description": "Owner console for managing fuel stations, monitoring daily sales, underground tank stock, and read-only station shift reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
