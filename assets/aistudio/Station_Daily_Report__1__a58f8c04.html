@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Station Daily Report</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2014H52M33%2014V46%22%20stroke%3D%22%232b2e34%22%20stroke-width%3D%2210%22%2F%3E%3Cpath%20d%3D%22M22%2028L13%2036L22%2044%22%20stroke%3D%22%232b2e34%22%20stroke-width%3D%226%22%2F%3E%3Cpath%20d%3D%22M24%2057H42%22%20stroke%3D%22%232b2e34%22%20stroke-width%3D%227%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2248%22%20r%3D%223.2%22%20fill%3D%22%231f4f8f%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%220%22%20fill%3D%22%231f4f8f%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2248%22%20r%3D%228%22%20fill%3D%22none%22%20stroke%3D%22%23f08a3c%22%20stroke-width%3D%225%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{--bg:#fff;--ink:#111;--acc:#1a2f8a;--sh:#d3d8e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+.raise{box-shadow:9px 9px 20px var(--sh),-9px -9px 20px #fff}
+header{padding:20px 22px 6px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+h1{font-size:20px;margin:0;color:var(--acc)}header small{color:var(--ink);opacity:.65}
+nav{display:flex;gap:12px;overflow-x:auto;padding:16px 22px}
+nav button{border:0;background:#fff;color:var(--ink);padding:10px 18px;border-radius:14px;font:inherit;cursor:pointer;white-space:nowrap;box-shadow:5px 5px 12px var(--sh),-5px -5px 12px #fff}
+nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 4px 4px 9px var(--sh),inset -4px -4px 9px #fff}
+main{max-width:960px;margin:0 auto;padding:10px 22px 30px;container-type:inline-size}
+.card{background:#fff;border-radius:24px;padding:24px;margin-bottom:26px;box-shadow:10px 10px 24px var(--sh),-10px -10px 24px #fff}
+h2{font-size:16px;margin:0 0 12px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+label{display:block;font-size:13px;color:var(--ink);opacity:.8}
+input,select{width:100%;margin-top:4px;padding:9px 12px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:inherit;box-shadow:inset 4px 4px 8px var(--sh),inset -4px -4px 8px #fff}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tw{overflow-x:auto;padding:4px}table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid #e8ebf0;font-variant-numeric:tabular-nums}
+th{font-size:13px;font-weight:700;border-bottom:2px solid var(--ink)}th:first-child,td:first-child{text-align:left}
+td input{text-align:right;min-width:90px;margin:0}td:first-child input,td:first-child select{text-align:left}
+tfoot td,.st td{font-weight:700}.hd td{font-weight:700;color:var(--acc);border-bottom:0;padding-top:12px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:10px 18px;font:inherit;cursor:pointer;box-shadow:5px 5px 12px var(--sh),-5px -5px 12px #fff}
+.btn.g{background:#fff;color:var(--acc)}.btn:active{box-shadow:inset 3px 3px 7px rgba(0,0,0,.25)}
+.x{background:#fff;border:0;color:var(--acc);cursor:pointer;font-size:18px;width:34px;height:34px;border-radius:50%;box-shadow:3px 3px 7px var(--sh),-3px -3px 7px #fff}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+.sec{display:none}
+.rp{font-size:clamp(5px,1.5cqw,14px)}.rp table{min-width:0}.rp .tw{overflow:visible;padding:0}.rp th,.rp td{padding:.4em .5em;font-size:1em}.top{display:flex;gap:1em;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+.logo{display:flex;gap:.8em;align-items:center}.badge{width:4.4em;height:5em;background:var(--acc);color:#fff;border-radius:1em 1em 50% 50%;display:grid;place-items:center;font:italic 800 1.9em Arial}
+.nm{font-weight:800;font-size:1.4em;letter-spacing:.02em}.dt{text-align:right;font-style:italic;font-size:.9em}
+.dots{border-top:2px dotted var(--ink);margin:14px 0 8px}.sol{border-top:2px solid var(--ink);margin:6px 0 10px}
+.dr{text-align:center;font-weight:800;font-size:1.3em}
+.three{display:flex;justify-content:space-between;gap:.7em;flex-wrap:nowrap}
+.sh{color:var(--acc);font-style:italic;font-weight:800;margin:1em 0 .3em;font-size:1.1em}
+.g3{display:grid;grid-template-columns:1fr 1fr auto;gap:.6em;padding:.35em 0}.g3 span:last-child{text-align:right;min-width:8em;font-variant-numeric:tabular-nums}
+.g3.b{font-weight:800}.g3.d{border-bottom:3px double var(--ink);margin-bottom:6px}
+.pg{margin-top:26px;padding-top:6px;border-top:2px dotted var(--ink)}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:2em;margin:2em 0 .6em}.sig div{border-top:1px solid var(--ink);padding-top:.3em;font-size:.9em;font-weight:700}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;align-items:start}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr;gap:0}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.kpi{border-radius:16px;padding:12px 14px;box-shadow:inset 4px 4px 9px var(--sh),inset -4px -4px 9px #fff}
+.kl{font-size:12px;opacity:.75}.kv{font-size:18px;font-weight:800;color:var(--acc);word-break:break-word}
+.seg{display:flex;gap:10px;margin-bottom:12px}.seg button{border:0;background:#fff;color:var(--ink);padding:8px 16px;border-radius:12px;font:inherit;cursor:pointer;box-shadow:4px 4px 10px var(--sh),-4px -4px 10px #fff}
+.seg button.on{color:var(--acc);font-weight:700;box-shadow:inset 3px 3px 8px var(--sh),inset -3px -3px 8px #fff}
+.cal-h{font-size:15px;opacity:.8;margin-bottom:14px}.cal-t{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:800;font-size:17px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;text-align:center;margin-bottom:12px}.cal-g b{font-size:13px;padding:6px 0}
+.cal-g button{aspect-ratio:1;border:0;border-radius:50%;background:#fff;color:var(--ink);font:inherit;cursor:pointer;position:relative;box-shadow:3px 3px 7px var(--sh),-3px -3px 7px #fff}
+.cal-g button.o{opacity:.35}.cal-g button.s{color:var(--acc);font-weight:800;box-shadow:inset 3px 3px 7px var(--sh),inset -3px -3px 7px #fff}
+.cal-g button.t{background:var(--acc);color:#fff}.cal-g button.t.s{box-shadow:inset 3px 3px 7px rgba(0,0,0,.35)}
+.cal-g button.r::after{content:"";position:absolute;bottom:12%;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}.cal-g button.t.r::after{background:#fff}
+.pick{margin-top:14px}.note{background:#fff;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px;box-shadow:inset 3px 3px 8px var(--sh),inset -3px -3px 8px #fff}.dots{position:relative}.pop{position:absolute;right:0;top:42px;z-index:6;background:#fff;border-radius:14px;box-shadow:6px 6px 16px var(--sh),-4px -4px 12px #fff;display:grid;min-width:130px;overflow:hidden}.pop button{border:0;background:none;padding:11px 16px;text-align:left;font:inherit;cursor:pointer;color:var(--ink)}.cal-sel{display:flex;gap:8px;flex-wrap:wrap}.cal-sel select{width:auto;margin:0;padding:6px 10px;font-size:14px}.ok{font-weight:700;color:var(--acc);margin-left:12px}.gap td{border:0;padding:14px 0}.seg{flex-wrap:wrap}small{opacity:.75}input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}input[type=number]{-moz-appearance:textfield;appearance:textfield}.burger{width:44px;height:44px;display:grid;place-items:center;flex:none}.burger svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.drop{display:grid;gap:10px;margin-top:16px}.drop button{border:0;background:#fff;color:var(--ink);padding:12px 16px;border-radius:14px;font:inherit;text-align:left;cursor:pointer;box-shadow:4px 4px 10px var(--sh),-4px -4px 10px #fff}.drop button.on{color:var(--acc);font-weight:700;box-shadow:inset 3px 3px 8px var(--sh),inset -3px -3px 8px #fff}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.logo-svg{height:54px;width:auto}
+.rp .logo-svg{height:5em;width:auto;flex:none}
+@media(max-width:600px){.logo-svg{height:44px}main{padding:6px 8px 20px}.card{padding:12px;border-radius:16px}nav{padding:12px 10px}header{padding:14px 10px 4px}}
+@media(max-width:600px){header{flex-direction:column;align-items:stretch;gap:10px}.brand{flex-direction:column;align-items:flex-start;gap:8px}.brand .logo-svg{height:40px}.brand h1{font-size:16px}header .noprint{display:flex;gap:10px}header .noprint .btn{flex:1;padding:9px 8px;font-size:13px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;overflow:visible;padding:10px}nav button{padding:10px 4px;font-size:13px;white-space:normal;line-height:1.2;border-radius:12px}.card{margin-bottom:18px}.kpis{grid-template-columns:1fr 1fr;gap:10px}.kpi{padding:10px}.kv{font-size:16px}.seg button{flex:1}.cal-g{gap:5px}.cal-g button{font-size:14px}.cal-h{font-size:14px}}
+.ni,.ns,.bi{display:none}
+@media(max-width:600px){
+.ni,.bi{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ni{width:22px;height:22px}.bi{width:20px;height:20px}.ns{display:block}.nl,.bt{display:none}
+header{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:nowrap}
+header .noprint{display:flex;gap:12px;flex:none}header .noprint .btn{flex:none;width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:2px;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -8px 20px var(--sh);overflow:visible}
+nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 1px;font-size:9px;line-height:1.1;border-radius:12px;box-shadow:none}
+main{padding-bottom:96px}
+}
+
+.dgrid{grid-template-areas:"hero hero" "mon cal"}.hero{grid-area:hero}.mon{grid-area:mon;min-width:0}.calc{grid-area:cal}
+@container (max-width:720px){.dgrid{grid-template-columns:1fr;grid-template-areas:"hero" "cal" "mon";gap:0}.hero-in{grid-template-columns:1fr!important}}
+.hero-in{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}.hero .kpis{grid-template-columns:1fr 1fr}.sub{opacity:.75;margin:6px 0 14px;font-size:13px}
+.clk{font-size:14px;opacity:.8;font-variant-numeric:tabular-nums}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--acc)}.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.kpi.alert{animation:pulse 2s ease-in-out infinite}.kpi.alert .kv{color:var(--ink)}
+@keyframes pulse{50%{box-shadow:inset 4px 4px 9px var(--sh),inset -4px -4px 9px #fff,0 0 0 3px rgba(26,47,138,.3)}}
+.scene{perspective:800px;text-align:center;touch-action:pan-y}.tks{display:flex;justify-content:center;gap:4px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
+.tk{width:33%;max-width:130px;animation:fl 5s ease-in-out infinite;animation-delay:var(--d)}.tk svg{width:100%;height:auto;display:block;filter:drop-shadow(8px 14px 10px rgba(26,47,138,.2))}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.tn{font-weight:800;font-size:13px}.tv{font-size:12px;opacity:.8}.cap{font-size:12px;opacity:.7;margin-top:8px}
+.wv{animation:wave 3.2s linear infinite}.wv.w2{animation-duration:4.6s;animation-direction:reverse}@keyframes wave{to{transform:translateX(-60px)}}
+.bb{animation:rise 3.4s ease-in infinite}@keyframes rise{from{transform:translateY(0);opacity:.6}to{transform:translateY(-34px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tk,.wv,.bb,.live i,.kpi.alert{animation:none}}
+.burger2{display:none;width:44px;height:44px;place-items:center;flex:none}.burger2 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.hl{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+@media(min-width:601px){
+body{display:grid;grid-template-columns:var(--sw,240px) minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh;transition:grid-template-columns .2s}
+body.sc{--sw:88px}header{grid-column:1/-1}.burger2{display:grid}
+nav{grid-column:1;grid-row:2;position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;overflow-x:hidden;flex-direction:column;gap:10px;padding:14px 16px}
+nav button{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 18px;border-radius:999px}
+nav .ni{display:block;width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.sc nav button{justify-content:center;padding:12px}body.sc .nl{display:none}
+main{grid-column:2;grid-row:2;width:100%}}
+@media print{body{display:block}main{max-width:none}}
+@media(max-width:600px){.hl{flex-wrap:nowrap}.dgrid{grid-template-areas:"hero" "cal" "mon"}}
+@media print{header,nav,.noprint{display:none}.card{box-shadow:none;padding:0}}
+</style></head><body>
+<header><div class="hl"><button id="sb" class="x burger2" onclick="togSide()" aria-label="Toggle menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><svg class="logo-svg" viewBox="0 0 240 78" role="img" aria-label="Toink Website Developer"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14H52M33 14V46" stroke="#2b2e34" stroke-width="10"/><path d="M22 28L13 36L22 44" stroke="#2b2e34" stroke-width="6"/><path d="M24 57H42" stroke="#2b2e34" stroke-width="7"/></g><circle cx="33" cy="48" r="3.2" fill="#1f4f8f"/><circle cx="14" cy="14" r="0" fill="#1f4f8f"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><path d="M84 12V40Q84 49 93 49M76 26H96" stroke="#2b2e34"/><circle cx="121" cy="38" r="11" stroke="#f08a3c"/><path d="M149 28V49" stroke="#f08a3c"/><path d="M168 49V28M168 38Q168 28 178 28Q188 28 188 38V49" stroke="#f08a3c"/><path d="M208 49V12M226 27L208 40M213 38L228 49" stroke="#f08a3c"/></g><circle cx="149" cy="13" r="5.5" fill="#1f4f8f"/><text x="76" y="72" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="9.5" letter-spacing="3.2" fill="#2b2e34">WEBSITE DEVELOPER</text></svg><div><h1 id="hn">Station Daily Report</h1><small>Data saves in this browser only</small></div></div>
+</div><div class="noprint" id="hb"><button class="btn g" onclick="reset()" aria-label="Load sample" title="Load sample"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 4v5h-5"/></svg><span class="bt">Load sample</span></button> <button class="btn" onclick="print()" aria-label="Print report" title="Print report"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg><span class="bt">Print report</span></button></div></header>
+<div id="login" style="display:none;position:fixed;inset:0;z-index:999;background:#fff;align-items:center;justify-content:center;padding:20px"><div class="card" style="width:100%;max-width:380px"><h2 style="font-size:20px;margin-bottom:4px">Toink Station</h2><p style="margin:0 0 14px;opacity:.75;font-size:13px">Manager login</p><label>Username<input id="lu" autocomplete="username" autocapitalize="none"></label><label style="margin-top:12px">Password<input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"></label><p id="le" style="color:#b3261e;font-size:13px;min-height:18px;margin:10px 0"></p><button class="btn" style="width:100%" onclick="doLogin()">Log in</button></div></div>
+<nav id="nav"></nav>
+<main id="m"></main>
+<script>
+const NS=(()=>{try{const s=JSON.parse(localStorage.getItem("toink_session"));return s&&s.code?"_"+s.code:"_guest"}catch(e){return"_guest"}})();
+const LK=k=>k+NS;
+let SESS=null;try{if(NS!="_guest")SESS=JSON.parse(localStorage.getItem("toink_session"))}catch(e){}
+if(!SESS)document.getElementById("login").style.display="flex";
+function doLogin(){const u=document.getElementById("lu").value.trim().toLowerCase(),p=document.getElementById("lp").value,er=document.getElementById("le");let L=[];try{L=JSON.parse(localStorage.getItem("toink_accounts"))||[]}catch(e){}
+ if(!L.length){er.textContent="No station accounts yet. Ask the owner to create one in Toink Admin.";return}
+ const a=L.find(x=>String(x.user).toLowerCase()==u&&x.pass===p);if(!a){er.textContent="Wrong username or password.";return}
+ try{localStorage.setItem("toink_session",JSON.stringify({user:a.user,code:a.code,t:Date.now()}))}catch(e){}location.reload()}
+function logout(){try{localStorage.removeItem("toink_session")}catch(e){}location.reload()}
+const lockI=h=>SESS?h.replace("<input","<input disabled"):h;
+const TABS=[["dash","Dashboard"],["rep","Daily report"],["pump","Pump meters"],["cash","Cash & receivables"],["oil","Oil & lubes"],["stock","Fuel stock"],["chg","Charge sales"],["week","Weekly report"],["set","Settings"]];
+const SAMPLE={name:"TOINK FUEL/OIL GASOLINE STATION",addr:"Sto. Niño Guagua, Pampanga",tin:"000-000-000-0000",cashier:"Analyn D Dela Cruz",shift:"First",date:"2026-04-01",prep:"Ariel D. Canoy",
+pumps:[["Diesel",223515.52,223097.67,124.9],["Diesel",93177.51,93034.89,124.9],["Super",151830.25,151714.48,91],["Super",81105.88,81043.72,91],["Super",263399.17,263184.14,91],["Super",110663.74,110567.82,91],["Unleaded",178707.2,178526.89,90],["Unleaded",92284.15,92191.94,90],["Unleaded",315337.82,314996.36,90],["Unleaded",117592.48,117471.63,90]].map(p=>({p:p[0],c:p[1],o:p[2],pr:p[3]})),
+remit:[42897,32000,14336,22000,27000,42805,320,1055,5110],recv:[320,1055,5110],charge:0,disb:0,services:0,nightOS:-279.55,
+oils:[["2T BIG",0,0,0,0,0],["2T SMALL",54,0,0,0,0],["BRAKE/CLUTCH FLUID 250 ml",50,0,1,0,141],["HELIX HX3 40 1LTR",14,0,0,0,0],["HELIX HX3-20-50 1LTR",18,0,0,0,0],["RIMULA R1 1LTR",65,0,3,0,175],["SPIRAX ATF",21,0,0,0,0]].map(o=>({n:o[0],b:o[1],a:o[2],q:o[3],cq:o[4],pr:o[5]})),
+stock:{Diesel:{b:3719,a:0,e:3242},Unleaded:{b:2890,a:2000,e:4309},Super:{b:2882,a:2000,e:4494}},
+disch:[{p:"Unleaded",q:2000,c:30},{p:"Super",q:2000,c:30}]};
+let S,tab="dash";
+try{S=JSON.parse(localStorage.getItem(LK("sdr")))}catch(e){}
+if(!S)S=JSON.parse(JSON.stringify(SAMPLE));
+let ARCH={};try{ARCH=JSON.parse(localStorage.getItem(LK("sdr_all")))||{}}catch(e){}
+const clone=o=>JSON.parse(JSON.stringify(o));
+let curKey=S.date;
+function feed(){try{if(NS=="_guest")return;const c=CFG.code||"STN-1";localStorage.setItem("toink_feed_"+c,JSON.stringify({code:c,name:S.name,addr:S.addr,tin:S.tin,mgr:CFG.mgr,cap:CFG.cap,prices:CFG.prices,updated:Date.now(),days:ARCH}))}catch(e){}}
+const save=()=>{if(curKey!==S.date){delete ARCH[curKey];curKey=S.date}ARCH[S.date]=clone(S);try{localStorage.setItem(LK("sdr"),JSON.stringify(S));localStorage.setItem(LK("sdr_all"),JSON.stringify(ARCH))}catch(e){}feed()};
+if(!ARCH[S.date])ARCH[S.date]=clone(S);
+mig(SAMPLE);mig(S);for(const k in ARCH)mig(ARCH[k]);
+const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const TODAY=dk(new Date());
+const lk=Object.keys(ARCH).sort().pop()||TODAY;
+let CAL={y:+TODAY.slice(0,4),m:+TODAY.slice(5,7)-1,mt:"s",sel:TODAY};
+function calcFor(r){const o=S;S=r;try{return calc()}finally{S=o}}
+function moveM(d){CAL.m+=d;if(CAL.m>11){CAL.m=0;CAL.y++}if(CAL.m<0){CAL.m=11;CAL.y--}render()}
+function setMt(x){CAL.mt=x;render()}
+function calM(v){CAL.m=+v;render()}
+function calY(v){CAL.y=+v;render()}
+function pick(k){CAL.sel=k;CAL.y=+k.slice(0,4);CAL.m=+k.slice(5,7)-1;
+ if(ARCH[k]){S=clone(ARCH[k]);curKey=k;tab="rep";try{const sv=localStorage.getItem(LK("sdr_sc"));if(sv==="1"||(sv===null&&window.innerWidth<1000))document.body.classList.add("sc")}catch(e){}
+setInterval(()=>{const e=document.getElementById("clk");if(e)e.textContent=CLK()},1000);
+nav();render();window.scrollTo(0,0)}else render()}
+function mkNew(k){const ks=Object.keys(ARCH).sort(),b=ks.filter(x=>x<k).pop()||ks[0],n=clone(b?ARCH[b]:S);
+ n.date=k;delete n.demo;n.pumps.forEach(x=>{x.o=(x.c===""||x.c==null)?x.o:+x.c;x.c="";delete x.o0;delete x.sa;x.sl=0;const cp=cur()[x.p];if(cp)x.pr=cp});delete n.sv;n.remit=[];n.recv=[];n.other=[];n.disbL=[];n.chargeL=[];n.pumpH=[];n.oilH=[];n.charge=0;n.disb=0;n.services=0;n.nightOS=0;n.disch=[];
+ n.oils.forEach(o=>{o.b=o.b+o.a-o.q-o.cq;o.a=0;o.q=0;o.cq=0;delete o.b0;delete o.aa;delete o.sq;delete o.scq;delete o.sa});
+ ["Diesel","Unleaded","Super"].forEach(p=>{const t=n.stock[p];t.b=t.e;t.a=0});
+ S=n;curKey=k;save();tab="pump";nav();render();window.scrollTo(0,0)}
+function demoOn(){const n=new Date(CAL.y,CAL.m+1,0).getDate(),mm=String(CAL.m+1).padStart(2,"0");
+ for(let d=1;d<=n;d++){const k=CAL.y+"-"+mm+"-"+String(d).padStart(2,"0");if(ARCH[k])continue;
+  const r=clone(SAMPLE),fc=.75+.5*Math.abs(Math.sin(d*12.9898));r.date=k;r.demo=true;
+  r.pumps.forEach(p=>{p.c=p.o+(p.c-p.o)*fc});r.remit=[{a:Math.round(calcFor(r).due),cn:r.cashier,m:"",t:"",d:k}];ARCH[k]=r}
+ save();render()}
+function demoOff(){for(const k in ARCH)if(ARCH[k].demo)delete ARCH[k];save();render()}
+let CFG;try{CFG=JSON.parse(localStorage.getItem(LK("sdr_cfg")))}catch(e){}
+if(!CFG)CFG={cashiers:["Analyn D Dela Cruz"],mgr:{name:"",pos:"Manager",phone:"",email:""},soa:[],prices:[{d:"2026-04-01",Diesel:124.9,Unleaded:90,Super:91}]};
+const csave=()=>{try{localStorage.setItem(LK("sdr_cfg"),JSON.stringify(CFG))}catch(e){}feed()};
+if(CFG.cap===undefined)CFG.cap=10000;
+if(!CFG.code)CFG.code="STN-1";
+CFG.drivers=CFG.drivers||[];if(!CFG.customers)CFG.customers=[...new Set(CFG.soa.map(x=>x.c))];
+let ACC=null;try{ACC=(JSON.parse(localStorage.getItem("toink_accounts"))||[]).find(x=>SESS&&x.code===SESS.code&&String(x.user)===String(SESS.user))||null}catch(e){}
+if(SESS&&!ACC){try{localStorage.removeItem("toink_session")}catch(e){}location.reload()}
+if(ACC){CFG.code=ACC.code;CFG.mgr.name=ACC.mgr||CFG.mgr.name;CFG.mgr.phone=ACC.phone||CFG.mgr.phone||"";const ap=r=>{r.name=ACC.name;if(ACC.addr)r.addr=ACC.addr;if(ACC.tin)r.tin=ACC.tin};ap(S);for(const k in ARCH)ap(ARCH[k]);ap(SAMPLE);csave()}
+{const OLDN="R1 FUEL/OIL GASOLINE STATION";if(S.name===OLDN)S.name=SAMPLE.name;for(const k in ARCH)if(ARCH[k].name===OLDN)ARCH[k].name=SAMPLE.name;save()}
+let SET="info",SOAC="",DR={},SETOPEN=false;
+function cset(p,v,num){if(p=="code")v=String(v).trim().toUpperCase()||"STN-1";let o=CFG,k=p.split(".");for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=num?(v===""?0:+v):v;csave();render()}
+const cinp=(p,v,num=0,ty="text")=>`<input type="${num?"number":ty}" step="any" value="${v}" onchange="cset('${p}',this.value,${num})">`;
+function cadd(k,o){CFG[k].push(o);csave();render()}
+function cdel(k,i){CFG[k].splice(i,1);csave();render()}
+function setSub(x){SET=x;SETOPEN=false;render()}
+function togSet(){SETOPEN=!SETOPEN;render()}
+const f=(n,d=2)=>(+n||0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const PR=["Diesel","Unleaded","Super"];
+function calc(){
+  const sg=p=>(p.c===""||p.c==null)?0:(+p.c||0)-(+p.o||0);
+  const pl=S.pumps.map(p=>{const q=sg(p);return{l:(+p.sl||0)+q,a:(+p.sa||0)+q*p.pr}});
+  const byP={};PR.forEach(k=>byP[k]={l:0,a:0});
+  S.pumps.forEach((p,i)=>{if(byP[p.p]){byP[p.p].l+=pl[i].l;byP[p.p].a+=pl[i].a}});
+  const liters=sum(pl.map(x=>x.l)),pump=sum(pl.map(x=>x.a));
+  const oil=sum(S.oils.map(o=>(+o.sa||0)+o.q*o.pr)),remList=(S.remit||[]).map(e=>+e.a||0),recvList=(S.recv||[]).map(e=>+e.a||0),recv=sum(recvList);
+  const oth=S.other||[],disb=sum(oth.filter(e=>e.cat=="Disbursement").map(e=>+e.a||0))+sum((S.disbL||[]).map(e=>+e.a||0))+(+S.disb||0),services=sum(oth.filter(e=>e.cat!="Disbursement").map(e=>+e.a||0))+(+S.services||0);
+  const charge=sum((S.chargeL||[]).map(e=>+e.a||0))+(+S.charge||0);
+  const total=pump+oil+recv+services,ded=charge+disb,due=total-ded,rem=sum(remList),os=rem-due;
+  return{pl,byP,liters,pump,oil,recv,total,ded,due,rem,os,remList,recvList,charge,disb,services}
+}
+function mig(r){
+ const sv=r.sv||{},cn=r.cashier||"";
+ const mk=a=>(a||[]).map(v=>typeof v==="number"?{a:v,cn,m:"",t:"",d:r.date}:v);
+ r.remit=mk([...(sv.remit||[]),...(r.remit||[])]);r.recv=mk([...(sv.recv||[]),...(r.recv||[])]);r.other=r.other||[];r.disbL=r.disbL||[];r.chargeL=r.chargeL||[];r.pumpH=r.pumpH||[];r.oilH=r.oilH||[];
+ const dsb=(+r.disb||0)+(+sv.disb||0),svc=(+r.services||0)+(+sv.services||0),chg=(+r.charge||0)+(+sv.charge||0);
+ if(dsb)r.other.push({cat:"Disbursement",a:dsb,cn,m:"",t:"",d:r.date});
+ if(svc)r.other.push({cat:"Services",a:svc,cn,m:"",t:"",d:r.date});
+ if(chg)r.chargeL.push({cu:"Charge sales",inv:"",q:"",pt:"",a:chg,cn,t:"",d:r.date});
+ r.other=r.other.filter(e=>{if(e.cat=="Disbursement"){const a=+e.a||0;r.disbL.push({d:e.d,t:e.t,cn:e.cn,items:[{n:e.m||"Disbursement",q:1,u:"PCS",p:a,dc:0,a}],a});return false}delete e.cat;return true});
+ r.disb=0;r.services=0;r.charge=0;delete r.sv;
+ r.pumps.forEach(p=>{if(p.sl===undefined)p.sl=p.o0!==undefined?(+p.o-+p.o0):0;if(p.c===undefined)p.c=""});
+ return r}
+const IC={dash:'<path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/>',rep:'<path d="M7 3h7l4 4v14H7zM14 3v4h4M9.5 12h5M9.5 16h5"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>',pump:'<path d="M5 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M4 21h11M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V8l-3-3M7.5 7h4"/>',cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',oil:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',stock:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>'};
+IC.week='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h8"/>';
+IC.chg='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>';
+IC.set='<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>';
+const SH={dash:"Home",rep:"Report",info:"Info",pump:"Pumps",cash:"Cash",oil:"Oil",stock:"Stock",set:"Settings",week:"Weekly",chg:"Charge"};
+function nav(){document.getElementById("nav").innerHTML=TABS.map(t=>`<button class="${t[0]==tab?"on":""}" onclick="go('${t[0]}')" aria-label="${t[1]}" title="${t[1]}"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">${IC[t[0]]}</svg><span class="nl">${t[1]}</span><span class="ns">${SH[t[0]]}</span></button>`).join("")}
+function go(t){if(typeof rowCancel=="function")rowCancel(true);tab=t;nav();render()}
+function set(path,v,num){let o=S,k=path.split(".");for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=num?(v===""?0:+v):v;save();live()}
+function live(){render()}
+const inp=(p,v,num=1,ty="number")=>`<input type="${num?"number":ty}" step="any" value="${v}" onchange="set('${p}',this.value,${num})">`;
+function add(k,o){S[k].push(o);save();render()}function del(k,i){S[k].splice(i,1);save();render()}
+function exportFeed(){feed();const k="toink_feed_"+CFG.code,a=document.createElement("a");a.href=URL.createObjectURL(new Blob([localStorage.getItem(k)||"{}"],{type:"application/json"}));a.download=k+".json";a.click()}
+function reset(){if(confirm("Replace all saved days with the sample report?")){S=clone(SAMPLE);ARCH={};curKey=S.date;save();render()}}
+const T={
+ pump(){const c=calc();return `<tr><td>Total</td><td></td><td></td><td>${f(c.liters,3)}</td><td></td><td>${f(c.pump)}</td><td></td></tr>`},
+ cash(){return `Total ${f(sum(S.remit))}`},cash2(){return `Total ${f(sum(S.recv))}`},
+ oil(){return `<tr><td>Total</td><td colspan=4></td><td>${f(calc().oil)}</td></tr>`}
+};
+function tilt(e,el){const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,t=el.querySelector(".tks");if(t){t.style.setProperty("--ry",(x*34)+"deg");t.style.setProperty("--rx",(-y*20)+"deg")}}
+function untilt(el){const t=el.querySelector(".tks");if(t){t.style.setProperty("--ry","0deg");t.style.setProperty("--rx","0deg")}}
+function togSide(){const c=document.body.classList.toggle("sc");try{localStorage.setItem(LK("sdr_sc"),c?"1":"0")}catch(e){}}
+const CLK=()=>new Date().toLocaleString("en-US",{weekday:"long",month:"long",day:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit"});
+const tank=(name,e,i,cap)=>{const p=Math.max(0,Math.min(1,e/cap)),ly=(182-152*p).toFixed(1);
+ const w=(x0,sg)=>{let d=`M${x0} ${ly}q15 ${-8*sg} 30 0`;for(let k=0;k<8;k++)d+="t30 0";return d+`V220H${x0}Z`};
+ const B="M20 30V170A40 12 0 0 0 100 170V30Z";
+ return `<div class="tk" style="--d:${i*.7}s"><svg viewBox="0 0 120 200" role="img" aria-label="${name} tank ${Math.round(p*100)} percent full"><defs><linearGradient id="s${i}" x1="0" x2="1"><stop offset="0" stop-color="#d5dae3"/><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#c9cfda"/></linearGradient><linearGradient id="l${i}" x1="0" x2="1"><stop offset="0" stop-color="#14236b"/><stop offset=".5" stop-color="#2c47b5"/><stop offset="1" stop-color="#14236b"/></linearGradient><clipPath id="c${i}"><path d="${B}"/></clipPath></defs>
+<path d="${B}" fill="url(#s${i})" stroke="#cfd5de"/><g clip-path="url(#c${i})"><g class="wv"><path d="${w(0,1)}" fill="url(#l${i})"/></g><g class="wv w2"><path d="${w(-30,-1)}" fill="#fff" opacity=".16"/></g>
+<circle class="bb" cx="${42+i*7}" cy="${+ly+30}" r="2.6" fill="#fff" style="animation-delay:${i*.5}s"/><circle class="bb" cx="${70-i*5}" cy="${+ly+42}" r="2" fill="#fff" style="animation-delay:${1.2+i*.4}s"/></g>
+<rect x="29" y="38" width="7" height="120" rx="3.5" fill="#fff" opacity=".4"/><ellipse cx="60" cy="30" rx="40" ry="12" fill="#eef0f5" stroke="#cfd5de"/><ellipse cx="60" cy="30" rx="30" ry="8" fill="none" stroke="#cfd5de"/></svg><div class="tn">${name}</div><div class="tv">${f(e,0)} L · ${Math.round(p*100)}%</div></div>`};
+let WK="";
+const addDays=(str,n)=>{const d=new Date(str+"T00:00");d.setDate(d.getDate()+n);return dk(d)};
+const sundayOf=str=>addDays(str,-new Date(str+"T00:00").getDay());
+function wkMove(n){WK=addDays(WK,n);render()}
+function wkNow(){WK=sundayOf(TODAY);render()}
+const od=o=>{const b=o.b0!==undefined?o.b0:o.b,a=(+o.aa||0)+o.a,q=(+o.sq||0)+o.q,cq=(+o.scq||0)+o.cq;return{b,a,q,e:b+a-q-cq,amt:(+o.sa||0)+o.q*o.pr}};
+const esc=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fl=k=>FLASH==k?`<span class="ok">${esc(FLASHT)}</span>`:"";
+const timeNow=()=>new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+const fdt=d=>d?new Date(d+"T00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";
+const defCn=()=>CFG.cashiers.includes(S.cashier)?S.cashier:"";
+const csel=k=>{const cur=DR[k]!==undefined?DR[k]:defCn();return `<select onchange="DR['${k}']=this.value"><option value="">Select cashier</option>${CFG.cashiers.map(c=>`<option value="${esc(c)}" ${c==cur?"selected":""}>${esc(c)}</option>`).join("")}</select>`};
+const csb=(path,val)=>{const L=[...CFG.cashiers];if(val&&!L.includes(val))L.unshift(val);return `<select onchange="set('${path}',this.value)"><option value="">Select cashier</option>${L.map(c=>`<option value="${esc(c)}" ${c==val?"selected":""}>${esc(c)}</option>`).join("")}</select>`};
+const drv=(i,val)=>{const L=[...CFG.drivers];if(val&&!L.includes(val))L.unshift(val);return `<select onchange="set('disch.${i}.dr',this.value)"><option value="">Select driver</option>${L.map(c=>`<option value="${esc(c)}" ${c==val?"selected":""}>${esc(c)}</option>`).join("")}</select>`};
+function cnCheck(cn,k){if(CFG.cashiers.length&&!cn){flash(k,"Select a cashier first");return false}return true}
+function setC(i,v){S.pumps[i].c=v===""?"":+v;save();render()}
+function propagate(){const nk=Object.keys(ARCH).filter(k=>k>S.date).sort()[0];if(!nk)return;const n=ARCH[nk];n.pumps.forEach((np,i)=>{const p=S.pumps[i];if(!p)return;if(np.o0!==undefined)np.o0=p.o;else np.o=p.o})}
+function pumpSave(){const cn=DR.pcn!==undefined?DR.pcn:defCn();if(!cnCheck(cn,"pump"))return;
+ let L=0,A=0,any=false;
+ S.pumps.forEach(p=>{if(p.c===""||p.c==null)return;any=true;const q=(+p.c||0)-(+p.o||0);if(p.o0===undefined)p.o0=p.o;p.sl=(+p.sl||0)+q;p.sa=(+p.sa||0)+q*p.pr;L+=q;A+=q*p.pr;p.o=+p.c;p.c=""});
+ if(!any){flash("pump","Enter a closing reading first");return}
+ S.pumpH.push({d:S.date,t:timeNow(),cn,l:L,a:A});propagate();save();flash("pump")}
+function reinstate(){const pk=Object.keys(ARCH).filter(k=>k<S.date).sort().pop();if(!pk){flash("pump","No earlier report to reinstate");return}
+ save();const from=S.date;S=clone(ARCH[pk]);curKey=pk;S.pumps.forEach(p=>{if(p.c===""||p.c==null)p.c=p.o});REINST={from,to:pk};tab="pump";nav();render();window.scrollTo(0,0)}
+function backReinst(){const f=REINST.from;REINST=null;save();S=clone(ARCH[f]);curKey=f;tab="pump";nav();render();window.scrollTo(0,0)}
+function entrySave(k){if(!cnCheck(DR["cn_"+k]!==undefined?DR["cn_"+k]:defCn(),k))return;const cn=DR["cn_"+k]!==undefined?DR["cn_"+k]:defCn(),a=+DR["a_"+k];
+ if(!a){flash(k,"Enter an amount");return}
+ const e={d:S.date,t:timeNow(),cn,a,m:(DR["m_"+k]||"").trim()};
+ if(EROW&&EROW.k==k&&S[k][EROW.i]){Object.assign(S[k][EROW.i],{cn,a,m:e.m});EROW=null;delete DR["cn_"+k];delete DR["a_"+k];delete DR["m_"+k];save();flash(k,"Updated ✓");return}
+ S[k].push(e);delete DR["a_"+k];delete DR["m_"+k];save();flash(k)}
+let EROW=null,RM=null;
+function closeRM(){const e=document.getElementById("rm");if(e)e.remove()}
+function rowMenu(ev,k,i){ev.stopPropagation();const had=document.getElementById("rm");closeRM();if(had&&had.dataset.k==k+":"+i)return;
+ const b=ev.currentTarget.getBoundingClientRect(),d=document.createElement("div");d.id="rm";d.className="pop";d.dataset.k=k+":"+i;
+ const top=b.bottom+92>window.innerHeight?b.top-92:b.bottom+4;
+ d.style.cssText="position:fixed;right:auto;z-index:50;top:"+top+"px;left:"+Math.max(8,b.right-130)+"px";
+ d.innerHTML=`<button onclick="rowEdit('${k}',${i})">Edit</button><button onclick="rowDel('${k}',${i})">Delete</button>`;document.body.appendChild(d)}
+const actBtn=(k,i)=>`<td class="noprint"><button class="x" onclick="rowMenu(event,'${k}',${i})" aria-label="Actions" title="Actions">⋮</button></td>`;
+function rowEdit(k,i){closeRM();rowCancel(true);EROW={k,i};
+ if(k=="dis"){const e=S.disbL[i];DIS=e.items.map(x=>({n:x.n,q:x.q,u:x.u,p:x.p,dc:x.dc}));DR.dcn=e.cn}
+ else if(k=="chg"){const e=S.chargeL[i];DR.fcu=e.cu;DR.finv=e.inv||"";DR.fprod=e.prod||"Diesel";DR.fpr=e.pr!==undefined?e.pr:"";DR.flit=e.lit!==undefined?e.lit:(+e.q||"");DR.fam=e.a;DR.fcn=e.cn}
+ else{const e=S[k][i];DR["cn_"+k]=e.cn;DR["a_"+k]=e.a;DR["m_"+k]=e.m||""}
+ render();window.scrollTo(0,0)}
+function rowCancel(noRender){if(!EROW)return;const k=EROW.k;EROW=null;
+ if(k=="dis"){DIS=[{n:"",q:1,u:"PCS",p:"",dc:0}];delete DR.dcn}
+ else if(k=="chg"){["fcu","finv","fprod","fpr","flit","fam","fcn"].forEach(x=>delete DR[x])}
+ else{delete DR["cn_"+k];delete DR["a_"+k];delete DR["m_"+k]}
+ if(!noRender)render()}
+function rowDel(k,i){closeRM();if(!confirm("Delete this entry?"))return;rowCancel(true);
+ if(k=="dis")S.disbL.splice(i,1);
+ else if(k=="chg"){const e=S.chargeL[i];if(e.id){CFG.soa=CFG.soa.filter(x=>x.ref!==e.id);csave()}S.chargeL.splice(i,1)}
+ else S[k].splice(i,1);
+ save();render()}
+document.addEventListener("click",e=>{if(!e.target.closest("#rm"))closeRM()});window.addEventListener("scroll",closeRM,true);
+function entryCard(k,title,cat){const rows=S[k],lab=k=="remit"?"Cash":"Amount",tot=sum(rows.map(e=>+e.a||0));
+ const catSel=cat?`<label>Type<select onchange="DR.cat_other=this.value">${["Disbursement","Services"].map(o=>`<option ${(DR.cat_other||"Disbursement")==o?"selected":""}>${o}</option>`).join("")}</select></label>`:"";
+ const ed=EROW&&EROW.k==k;
+ const hist=rows.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Time</th><th>Cashier</th>${cat?"<th>Type</th>":""}<th>Amount</th><th>Message</th><th class="noprint">Action</th></tr></thead><tbody>${rows.map((e,i)=>({e,i})).reverse().map(({e,i})=>`<tr><td>${fdt(e.d)}</td><td>${esc(e.t)}</td><td>${esc(e.cn)}</td>${cat?`<td>${esc(e.cat)}</td>`:""}<td>${f(e.a)}</td><td style="text-align:left">${esc(e.m)}</td>${actBtn(k,i)}</tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td></td><td></td>${cat?"<td></td>":""}<td>${f(tot)}</td><td></td><td class="noprint"></td></tr></tfoot></table></div>`:`<p style="opacity:.7">No saved entries yet.</p>`;
+ return `<div class="card"><h2>${ed?title+": editing entry":title}</h2><div class="grid"><label>Cashier${csel("cn_"+k)}</label>${catSel}<label>${lab}${din("a_"+k,"number")}</label><label>Message${din("m_"+k)}</label></div><p><button class="btn" onclick="entrySave('${k}')">${ed?"Update":"Save"}</button>${ed?' <button class="btn g" onclick="rowCancel()">Cancel</button>':""}${fl(k)}</p><h2 style="margin-top:18px">History</h2>${hist}</div>`}
+let CASHP="remit",DIS=[{n:"",q:1,u:"PCS",p:"",dc:0}];
+function cashPage(x){rowCancel(true);CASHP=x;render()}
+const disAmt=r=>(+r.q||0)*(+r.p||0)-(+r.dc||0),disTot=()=>sum(DIS.map(disAmt));
+function disUp(i,k,v){DIS[i][k]=v;const a=document.getElementById("da"+i);if(a)a.textContent=f(disAmt(DIS[i]));const t=document.getElementById("dtot");if(t)t.textContent=f(disTot())}
+function disAdd(){DIS.push({n:"",q:1,u:"PCS",p:"",dc:0});render()}
+function disDel(i){DIS.splice(i,1);if(!DIS.length)DIS.push({n:"",q:1,u:"PCS",p:"",dc:0});render()}
+function disSave(){const cn=DR.dcn!==undefined?DR.dcn:defCn();if(!cnCheck(cn,"dis"))return;
+ const items=DIS.filter(r=>String(r.n).trim()&&(+r.p>0)).map(r=>({n:String(r.n).trim(),q:+r.q||0,u:(r.u||"PCS").trim()||"PCS",p:+r.p||0,dc:+r.dc||0,a:disAmt(r)}));
+ if(!items.length){flash("dis","Add an item name and a price");return}
+ const tt=sum(items.map(x=>x.a));
+ if(EROW&&EROW.k=="dis"&&S.disbL[EROW.i]){Object.assign(S.disbL[EROW.i],{cn,items,a:tt});EROW=null;delete DR.dcn;DIS=[{n:"",q:1,u:"PCS",p:"",dc:0}];save();flash("dis","Updated ✓");return}
+ S.disbL.push({d:S.date,t:timeNow(),cn,items,a:tt});DIS=[{n:"",q:1,u:"PCS",p:"",dc:0}];save();flash("dis")}
+function disCard(){const hist=S.disbL.length?`<h2 style="margin-top:18px">History</h2><div class="tw"><table><thead><tr><th>Date</th><th>Time</th><th>Cashier</th><th>Items</th><th>Total</th><th class="noprint">Action</th></tr></thead><tbody>${S.disbL.map((e,i)=>({e,i})).reverse().map(({e,i})=>`<tr><td>${fdt(e.d)}</td><td>${esc(e.t)}</td><td>${esc(e.cn)}</td><td style="text-align:left">${e.items.map(i=>`${esc(i.n)}: ${esc(i.q)} × ${f(i.p)}`).join("<br>")}</td><td>${f(e.a)}</td>${actBtn("dis",i)}</tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td>${f(sum(S.disbL.map(e=>+e.a||0)))}</td><td class="noprint"></td></tr></tfoot></table></div>`:`<h2 style="margin-top:18px">History</h2><p style="opacity:.7">No saved disbursements yet.</p>`;
+ const ed=EROW&&EROW.k=="dis";
+ return `<div class="card"><h2>${ed?"Disbursement: editing entry":"Disbursement"}</h2><div class="grid"><label>Cashier${csel("dcn")}</label></div>
+<div class="tw" style="margin-top:12px"><table><thead><tr><th>Particulars</th><th>Qty</th><th>UOM</th><th>Price</th><th>Discount</th><th>Amount</th><th></th></tr></thead><tbody>${DIS.map((r,i)=>`<tr><td><input type="text" value="${esc(r.n)}" placeholder="Item name" oninput="disUp(${i},'n',this.value)"></td><td><input type="number" step="any" value="${esc(r.q)}" oninput="disUp(${i},'q',this.value)"></td><td><input type="text" value="${esc(r.u)}" oninput="disUp(${i},'u',this.value)"></td><td><input type="number" step="any" value="${esc(r.p)}" oninput="disUp(${i},'p',this.value)"></td><td><input type="number" step="any" value="${esc(r.dc)}" oninput="disUp(${i},'dc',this.value)"></td><td id="da${i}">${f(disAmt(r))}</td><td>${DIS.length>1?`<button class="x" onclick="disDel(${i})" aria-label="Remove item">×</button>`:""}</td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td><td id="dtot">${f(disTot())}</td><td></td></tr></tfoot></table></div>
+<p><button class="btn g" onclick="disAdd()">Add item</button></p><p><button class="btn" onclick="disSave()">${ed?"Update":"Save"}</button>${ed?' <button class="btn g" onclick="rowCancel()">Cancel</button>':""}${fl("dis")}</p><p style="font-size:13px;opacity:.75">Add as many items as you need, then press Save. Amount = qty × price − discount.</p>${hist}</div>`}
+const fprice=()=>DR.fpr!==undefined&&DR.fpr!==""?+DR.fpr:(cur()[DR.fprod||"Diesel"]||0);
+const setVal=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v};
+function fIn(k,v){DR[k]=v;const p=fprice();
+ if(k=="flit"){const a=(+v||0)*p;DR.fam=a?a.toFixed(2):"";setVal("fa",DR.fam)}
+ else if(k=="fam"){const l=p?(+v||0)/p:0;DR.flit=l?l.toFixed(3):"";setVal("fl",DR.flit)}
+ else if(k=="fpr"){const a=(+DR.flit||0)*p;DR.fam=a?a.toFixed(2):"";setVal("fa",DR.fam)}}
+function fProd(v){DR.fprod=v;delete DR.fpr;const a=(+DR.flit||0)*fprice();DR.fam=a?a.toFixed(2):"";render()}
+function fuelChargeSave(){const cn=DR.fcn!==undefined?DR.fcn:defCn(),cu=DR.fcu,prod=DR.fprod||"Diesel",pr=fprice(),lit=+DR.flit||0;let a=+DR.fam||0;if(!a)a=lit*pr;
+ if(!cu||!CFG.customers.includes(cu)){flash("fchg","Select a registered customer");return}
+ if(!cnCheck(cn,"fchg"))return;
+ if(!(lit>0)||!(pr>0)||!(a>0)){flash("fchg","Enter the liters or the amount, and a price");return}
+ a=Math.round(a*100)/100;const id="c"+Date.now(),inv=DR.finv||"";
+ if(EROW&&EROW.k=="chg"&&S.chargeL[EROW.i]){const o=S.chargeL[EROW.i];Object.assign(o,{cu,inv,q:lit,pt:prod+" @ "+f(pr),a,cn,kind:"fuel",prod,lit,pr});
+  const so=o.id?CFG.soa.find(x=>x.ref===o.id):null;if(so){so.c=cu;so.r=(inv?"Inv "+inv+": ":"")+prod+" "+f(lit,3)+" L @ "+f(pr);so.ch=a}csave();
+  EROW=null;["fcu","finv","fprod","fpr","flit","fam","fcn"].forEach(k=>delete DR[k]);save();flash("fchg","Updated ✓");return}
+ S.chargeL.push({id,d:S.date,t:timeNow(),cu,inv,q:lit,pt:prod+" @ "+f(pr),a,cn,kind:"fuel",prod,lit,pr});
+ CFG.soa.push({c:cu,d:S.date,r:(inv?"Inv "+inv+": ":"")+prod+" "+f(lit,3)+" L @ "+f(pr),ch:a,pd:0,ref:id});csave();
+ ["finv","flit","fam"].forEach(k=>delete DR[k]);save();flash("fchg")}
+function oilSave(){const cn=DR.ocn!==undefined?DR.ocn:defCn();if(!cnCheck(cn,"oilstock"))return;
+ const sold=S.oils.filter(o=>o.q>0||o.cq>0),added=S.oils.filter(o=>o.a>0);
+ if(!sold.length&&!added.length){flash("oilstock","Nothing to save");return}
+ const amt=sum(S.oils.map(o=>o.q*o.pr)),items=[...sold.map(o=>o.n+" ×"+o.q),...added.map(o=>o.n+" +"+o.a+" stock")].join(", ");
+ S.oilH.push({d:S.date,t:timeNow(),cn,items,amt});
+ S.oils.forEach(o=>{if(o.b0===undefined)o.b0=o.b;o.aa=(+o.aa||0)+o.a;o.sq=(+o.sq||0)+o.q;o.scq=(+o.scq||0)+o.cq;o.sa=(+o.sa||0)+o.q*o.pr;o.b=o.b+o.a-o.q-o.cq;o.a=0;o.q=0;o.cq=0});save();flash("oilstock")}
+function chargeSave(){const cn=DR.ccn!==undefined?DR.ccn:defCn(),cu=DR.cu,a=+DR.ca;
+ if(!cu||!CFG.customers.includes(cu)){flash("chg","Select a registered customer");return}
+ if(!a){flash("chg","Enter an amount");return}
+ if(!cnCheck(cn,"chg"))return;
+ const id="c"+Date.now();S.chargeL.push({id,d:S.date,t:timeNow(),cu,inv:DR.cinv||"",q:DR.cq||"",pt:DR.cpt||"",a,cn});
+ CFG.soa.push({c:cu,d:S.date,r:(DR.cinv?"Inv "+DR.cinv+": ":"")+(DR.cpt||"Charge sale"),ch:a,pd:0,ref:id});csave();
+ ["cinv","cq","cpt","ca"].forEach(k=>delete DR[k]);save();flash("chg")}
+function chargeCard(){const rows=S.chargeL,cu=DR.cu!==undefined?DR.cu:"",tot=sum(rows.map(e=>+e.a||0));
+ const hist=rows.length?`<div class="tw"><table><thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Invoice no.</th><th>Qty</th><th>Particulars</th><th>Amount</th><th>Cashier</th></tr></thead><tbody>${[...rows].reverse().map(e=>`<tr><td>${fdt(e.d)}</td><td>${esc(e.t)}</td><td>${esc(e.cu)}</td><td>${esc(e.inv)}</td><td>${esc(e.q)}</td><td style="text-align:left">${esc(e.pt)}</td><td>${f(e.a)}</td><td>${esc(e.cn)}</td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td><td></td><td>${f(tot)}</td><td></td></tr></tfoot></table></div>`:`<p style="opacity:.7">No charge sales yet.</p>`;
+ return `<div class="card"><h2>Charge</h2>${CFG.customers.length?"":`<p class="note">No customers registered yet. Register them in Settings, then SOA.</p>`}<div class="grid"><label>Customer<select onchange="DR.cu=this.value"><option value="">Select customer</option>${CFG.customers.map(c=>`<option value="${esc(c)}" ${c==cu?"selected":""}>${esc(c)}</option>`).join("")}</select></label><label>Invoice no.${din("cinv")}</label><label>Qty${din("cq","number")}</label><label>Particulars${din("cpt")}</label><label>Amount${din("ca","number")}</label><label>Cashier${csel("ccn")}</label></div><p><button class="btn" onclick="chargeSave()">Save</button>${fl("chg")}</p><p style="font-size:13px;opacity:.75">Charge sales show on the daily report and are added to the customer's SOA.</p><h2 style="margin-top:18px">History</h2>${hist}</div>`}
+function regAdd(k){const n=(DR["rg"+k]||"").trim();if(!n)return;if(CFG[k].some(x=>x.toLowerCase()==n.toLowerCase())){flash(k,"Already registered");return}CFG[k].push(n);DR["rg"+k]="";csave();flash(k)}
+function regMenu(k,i){MENU=MENU==k+":"+i?null:k+":"+i;EDIT=null;render()}
+function regEdit(k,i){EDIT=k+":"+i;MENU=null;DR.re=CFG[k][i];render()}
+function regSave(k,i){const n=(DR.re||"").trim();if(n){CFG[k][i]=n;csave()}EDIT=null;render()}
+function regDel(k,i){CFG[k].splice(i,1);MENU=null;csave();render()}
+function regCancel(){EDIT=null;render()}
+const reg=(k,title,lab)=>{const L=CFG[k],pl={cashiers:"cashiers",drivers:"drivers",customers:"customers"}[k];
+ const row=(n,i)=>{const id=k+":"+i;return `<div class="row"><span style="flex:1">${EDIT==id?`<input value="${esc(DR.re)}" oninput="DR.re=this.value">`:esc(n)}</span>${EDIT==id?`<button class="btn" onclick="regSave('${k}',${i})">Save</button> <button class="btn g" onclick="regCancel()">Cancel</button>`:`<span class="dots"><button class="x" onclick="regMenu('${k}',${i})" aria-label="More options">⋮</button>${MENU==id?`<div class="pop"><button onclick="regEdit('${k}',${i})">Edit</button><button onclick="regDel('${k}',${i})">Remove</button></div>`:""}</span>`}</div>`};
+ return `<div class="card"><h2>${title}</h2><div class="grid"><label>${lab}${din("rg"+k)}</label></div><p><button class="btn" onclick="regAdd('${k}')">Save</button>${fl(k)}</p></div><div class="card"><h2>Registered ${pl}</h2>${L.length?L.map(row).join(""):'<p style="opacity:.7">None registered yet.</p>'}</div>`};
+try{document.addEventListener("click",e=>{if(MENU&&!e.target.closest(".dots")){MENU=null;render()}})}catch(e){}
+const FUELS=["Diesel","Unleaded","Super"];
+const cur=()=>{const p=[...CFG.prices].sort((a,b)=>a.d.localeCompare(b.d));return p[p.length-1]||{Diesel:0,Unleaded:0,Super:0}};
+const din=(k,ty="text",def="")=>`<input type="${ty}" step="any" value="${esc(DR[k]!==undefined?DR[k]:def)}" oninput="DR['${k}']=this.value">`;
+const dsel=(k,opts,def)=>`<select onchange="DR['${k}']=this.value">${opts.map(o=>`<option ${(DR[k]||def)==o?"selected":""}>${o}</option>`).join("")}</select>`;
+const peso=n=>"₱"+f(n);
+function soaView(i){SOAC=[...new Set([...CFG.customers,...CFG.soa.map(x=>x.c)])].sort()[i];render()}
+function soaAll(){SOAC="";render()}
+function soaAdd(){const c=((DR.sc!==undefined?DR.sc:SOAC)||"").trim();if(!c||!CFG.customers.includes(c)){flash("soa","Select a registered customer");return}CFG.soa.push({c,d:DR.sd||TODAY,r:DR.sr||"",ch:+DR.sch||0,pd:+DR.spd||0});SOAC=c;DR={};csave();render()}
+function cAddCashier(){const n=(DR.cn||"").trim();if(n){DR={};cadd("cashiers",n)}}
+let FLASH="",FLASHT="Saved ✓",MENU=null,EDIT=null,REINST=null;function flash(k,t){FLASH=k;FLASHT=t||"Saved ✓";render();setTimeout(()=>{if(FLASH==k){FLASH="";render()}},2600)}
+function priceAdd(){const e={d:TODAY},c=cur();FUELS.forEach(k=>{e[k]=DR["pr"+k]!==undefined&&DR["pr"+k]!==""?+DR["pr"+k]:c[k]});CFG.prices=CFG.prices.filter(x=>x.d!==e.d);CFG.prices.push(e);S.pumps.forEach(p=>{if(e[p.p])p.pr=e[p.p]});save();FUELS.forEach(k=>delete DR["pr"+k]);csave();flash("gas")}
+function oilPriceSave(){S.oils.forEach((o,i)=>{const v=DR["op"+i];if(v!==undefined&&v!=="")o.pr=+v});save();Object.keys(DR).forEach(k=>{if(/^op\d+$/.test(k))delete DR[k]});flash("oil")}
+function pumpAdd(){const p=DR.pp||"Diesel",o=+DR.po||0,pr=DR.ppr!==undefined&&DR.ppr!==""?+DR.ppr:(cur()[p]||0);DR={};add("pumps",{p,c:"",o:o,pr,sl:0})}
+function oilAdd(){const n=(DR.on||"").trim();if(!n)return;const b=+DR.ob||0,pr=+DR.opr||0;DR={};add("oils",{n,b,a:0,q:0,cq:0,pr})}
+const SUBV={
+info(){return `<div class="card"><h2>Station information</h2>${SESS?`<p style="font-size:13px;opacity:.8">Logged in as <b>${esc(SESS.user)}</b>. Station name, address, TIN and code are set by Toink Admin. <button class="btn g" onclick="logout()">Log out</button></p>`:""}<div class="grid">
+<label>Station name${lockI(inp("name",S.name,0,"text"))}</label><label>Address${lockI(inp("addr",S.addr,0,"text"))}</label><label>TIN${lockI(inp("tin",S.tin,0,"text"))}</label><label>Contact no.${inp("contact",S.contact||"",0,"text")}</label>
+<label>Report date${inp("date",S.date,0,"date")}</label><label>Shift${inp("shift",S.shift,0,"text")}</label>
+<label>Cashier${csb("cashier",S.cashier)}</label>
+<label>Prepared by${inp("prep",S.prep,0,"text")}</label><label>Tank capacity per fuel (liters)${cinp("cap",CFG.cap,1)}</label><label>Station code (for Toink Admin)${lockI(cinp("code",CFG.code))}</label></div><p><button class="btn g" onclick="exportFeed()">Download data for Admin</button></p><p style="font-size:13px;opacity:.75">The code must match the station code the owner created in Toink Admin. Every Save sends the latest reports to Toink Admin when both are opened in the same browser. On another phone, download the file here and import it in Toink Admin, Data.</p></div>`},
+soa(){const cs=[...new Set([...CFG.customers,...CFG.soa.map(x=>x.c)])].sort(),sel=cs.includes(SOAC)?SOAC:"";let view;
+ if(!sel){view=`<div class="card"><h2>Statement of account: all customers</h2>${cs.length?`<div class="tw"><table><thead><tr><th>Customer</th><th>Charges</th><th>Payments</th><th>Balance</th><th></th></tr></thead><tbody>${cs.map((c,i)=>{const r=CFG.soa.filter(x=>x.c==c),a=sum(r.map(x=>x.ch)),b=sum(r.map(x=>x.pd));return `<tr><td>${c}</td><td>${f(a)}</td><td>${f(b)}</td><td>${f(a-b)}</td><td><button class="btn g" onclick="soaView(${i})">View</button></td></tr>`}).join("")}</tbody><tfoot><tr><td>Total</td><td>${f(sum(CFG.soa.map(x=>x.ch)))}</td><td>${f(sum(CFG.soa.map(x=>x.pd)))}</td><td>${f(sum(CFG.soa.map(x=>x.ch-x.pd)))}</td><td></td></tr></tfoot></table></div>`:"<p>No charge customers yet. Add the first entry below.</p>"}</div>`}
+ else{let run=0;const rows=CFG.soa.map((x,i)=>({...x,i})).filter(x=>x.c==sel).sort((a,b)=>a.d.localeCompare(b.d));
+  view=`<div class="card"><div class="row"><h2 style="margin:0">Statement of account: ${sel}</h2><span class="noprint"><button class="btn g" onclick="soaAll()">All customers</button> <button class="btn" onclick="print()">Print</button></span></div><p>${S.name}<br>As of ${new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}</p><div class="tw"><table><thead><tr><th>Date</th><th>Description</th><th>Charge</th><th>Payment</th><th>Balance</th><th class="noprint"></th></tr></thead><tbody>${rows.map(x=>{run+=x.ch-x.pd;return `<tr><td>${x.d}</td><td>${x.r}</td><td>${f(x.ch)}</td><td>${f(x.pd)}</td><td>${f(run)}</td><td class="noprint"><button class="x" onclick="cdel('soa',${x.i})" aria-label="Remove entry">×</button></td></tr>`}).join("")}</tbody><tfoot><tr><td>Balance due</td><td></td><td>${f(sum(rows.map(x=>x.ch)))}</td><td>${f(sum(rows.map(x=>x.pd)))}</td><td>${f(run)}</td><td class="noprint"></td></tr></tfoot></table></div></div>`}
+ return view+reg("customers","Register customer","Customer name")+`<div class="card noprint"><h2>Add entry</h2><div class="grid"><label>Customer<select onchange="DR.sc=this.value"><option value="">Select customer</option>${CFG.customers.map(c=>`<option value="${esc(c)}" ${c==(DR.sc!==undefined?DR.sc:sel)?"selected":""}>${esc(c)}</option>`).join("")}</select></label><label>Date${din("sd","date",TODAY)}</label><label>Description${din("sr")}</label><label>Charge${din("sch","number")}</label><label>Payment${din("spd","number")}</label></div><p><button class="btn" onclick="soaAdd()">Add entry</button>${fl("soa")}</p></div>`},
+cashier(){return reg("cashiers","Register cashier","Cashier name")},
+driver(){return reg("drivers","Register driver","Driver name")},
+mgr(){const m=CFG.mgr;return `<div class="card"><h2>Manager information</h2><div class="grid"><label>Name${cinp("mgr.name",m.name)}</label><label>Position${cinp("mgr.pos",m.pos)}</label><label>Phone${cinp("mgr.phone",m.phone)}</label><label>Email${cinp("mgr.email",m.email)}</label></div><p style="font-size:13px;opacity:.75">The manager's name prints next to "Checked by" on the daily report.</p></div>`},
+price(){const c=cur(),hs=[...CFG.prices].sort((a,b)=>a.d.localeCompare(b.d));
+ const hist=hs.map((e,i)=>{const p=hs[i-1];return `<tr><td>${e.d}</td>${FUELS.map(k=>{const d=p?e[k]-p[k]:0;return `<td>${f(e[k])}${d?` <small>${d>0?"▲":"▼"}${f(Math.abs(d))}</small>`:""}</td>`}).join("")}</tr>`}).reverse().join("");
+ return `<div class="card"><h2>Gas prices per liter</h2><div class="grid">${FUELS.map(k=>`<label>${k} (₱)${din("pr"+k,"number",c[k])}</label>`).join("")}</div><p><button class="btn" onclick="priceAdd()">Save</button>${FLASH=="gas"?'<span class="ok">Saved ✓</span>':""}</p><p style="font-size:13px;opacity:.75">Saving updates the pump prices in the report you have open and in new reports. Each save is added to the price history.</p></div>
+<div class="card"><h2>Price history</h2><div class="tw"><table><thead><tr><th>Date</th>${FUELS.map(k=>`<th>${k}</th>`).join("")}</tr></thead><tbody>${hist}</tbody></table></div></div>
+<div class="card"><h2>Oil and lube prices</h2><div class="tw"><table><thead><tr><th>Product</th><th>Price</th></tr></thead><tbody>${S.oils.map((o,i)=>`<tr><td>${o.n}</td><td>${din("op"+i,"number",o.pr)}</td></tr>`).join("")}</tbody></table></div><p><button class="btn" onclick="oilPriceSave()">Save</button>${FLASH=="oil"?'<span class="ok">Saved ✓</span>':""}</p><p style="font-size:13px;opacity:.75">Prices for the report you have open. New days copy the previous day.</p></div>`},
+apump(){const pp=DR.pp||"Diesel",cnt=k=>S.pumps.filter(p=>p.p==k).length;
+ const sel=`<select onchange="DR.pp=this.value;render()">${FUELS.map(o=>`<option ${pp==o?"selected":""}>${o}</option>`).join("")}</select>`;
+ let lst="";["Diesel","Super","Unleaded"].forEach(k=>{const r=S.pumps.map((p,i)=>({p,i})).filter(x=>x.p.p==k);if(r.length)lst+=`<div class="sh">${k}</div>`+r.map((x,n)=>`<div class="row"><span>Pump ${n+1} at ${peso(x.p.pr)}</span><button class="x" onclick="del('pumps',${x.i})" aria-label="Remove pump">×</button></div>`).join("")});
+ return `<div class="card"><h2>Add pump</h2><div class="grid"><label>Product${sel}</label><label>Opening reading${din("po","number")}</label><label>Price per liter${din("ppr","number","")}</label></div><p><b>This will be ${pp} Pump ${cnt(pp)+1}.</b></p><p><button class="btn" onclick="pumpAdd()">Add pump</button></p><p style="font-size:13px;opacity:.75">Leave the price empty to use the latest price in Price monitoring. The pump joins its group in the report you have open and carries over to new days.</p></div>
+<div class="card"><h2>Pumps in this report</h2>${lst}</div>`},
+open(){const has=S.pumps.some(p=>p.o0!==undefined);let rows="";
+ ["Diesel","Super","Unleaded"].forEach(k=>{const r=S.pumps.map((p,i)=>({p,i})).filter(x=>x.p.p==k);if(!r.length)return;rows+=`<tr class="hd"><td colspan="${has?3:2}">${k}</td></tr>`+r.map((x,n)=>`<tr><td>Pump ${n+1}</td><td>${inp(`pumps.${x.i}.o`,x.p.o)}</td>${has?`<td>${x.p.o0!==undefined?inp(`pumps.${x.i}.o0`,x.p.o0):f(x.p.o,3)}</td>`:""}</tr>`).join("")});
+ return `<div class="card"><h2>Opening reading of the pump meters</h2><div class="tw"><table><thead><tr><th>Pump</th><th>${has?"Current opening":"Opening"}</th>${has?"<th>Opening of the day</th>":""}</tr></thead><tbody>${rows}</tbody></table></div><p style="font-size:13px;opacity:.75">This is the only place the opening readings can be edited. Pump meters shows them but cannot change them.${has?" Opening of the day is the reading the report starts from. Current opening is the reading after the last Save.":""}</p></div>`},
+aoil(){return `<div class="card"><h2>Add oil or lube</h2><div class="grid"><label>Product name${din("on")}</label><label>Beginning stock${din("ob","number")}</label><label>Price${din("opr","number")}</label></div><p><button class="btn" onclick="oilAdd()">Add oil</button></p></div>
+<div class="card"><h2>Oils in this report</h2>${S.oils.map((o,i)=>`<div class="row"><span>${o.n}: ${f(o.b+o.a-o.q-o.cq,0)} in stock at ${peso(o.pr)}</span><button class="x" onclick="del('oils',${i})" aria-label="Remove oil">×</button></div>`).join("")}</div>`}
+};
+const V={
+set(){const subs=[["info","Info"],["soa","SOA"],["cashier","Cashier"],["driver","Driver"],["mgr","Manager info"],["price","Price monitoring"],["apump","Add pump"],["open","Opening reading"],["aoil","Add oils"]],cl=subs.find(x=>x[0]==SET)[1];
+ return `<div class="card noprint"><div class="row" style="padding:0"><h2 style="margin:0">Settings: ${cl}</h2><button class="x burger" onclick="togSet()" aria-label="Settings menu" aria-expanded="${SETOPEN}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>${SETOPEN?`<div class="drop">${subs.map(x=>`<button class="${SET==x[0]?"on":""}" onclick="setSub('${x[0]}')">${x[1]}</button>`).join("")}</div>`:""}</div>`+SUBV[SET]()},
+chg(){const rows=S.chargeL,cu=DR.fcu!==undefined?DR.fcu:"",prod=DR.fprod||"Diesel",pr=fprice(),tot=sum(rows.map(e=>+e.a||0));
+ const ed=EROW&&EROW.k=="chg";
+ const hist=rows.length?`<h2 style="margin-top:18px">History</h2><div class="tw"><table><thead><tr><th>Date</th><th>Time</th><th>Cashier</th><th>Name of the SOA</th><th>Invoice no.</th><th>Liters</th><th>Amount</th><th>Product</th><th>Price</th><th class="noprint">Action</th></tr></thead><tbody>${rows.map((e,i)=>({e,i})).reverse().map(({e,i})=>`<tr><td>${fdt(e.d)}</td><td>${esc(e.t)}</td><td>${esc(e.cn)}</td><td>${esc(e.cu)}</td><td>${esc(e.inv)}</td><td>${e.lit!==undefined?f(e.lit,3):""}</td><td>${f(e.a)}</td><td style="text-align:left">${esc(e.prod||e.pt)}</td><td>${e.pr!==undefined?f(e.pr):""}</td>${actBtn("chg",i)}</tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td><td></td><td>${f(tot)}</td><td></td><td></td><td class="noprint"></td></tr></tfoot></table></div>`:`<h2 style="margin-top:18px">History</h2><p style="opacity:.7">No charge sales yet.</p>`;
+ return `<div class="card"><h2>${ed?"Charge sales: editing entry":"Charge sales"}</h2>${CFG.customers.length?"":`<p class="note">No customers registered yet. Register them in Settings, then SOA.</p>`}<div class="grid"><label>Cashier${csel("fcn")}</label><label>Name of the SOA<select onchange="DR.fcu=this.value"><option value="">Select customer</option>${CFG.customers.map(c=>`<option value="${esc(c)}" ${c==cu?"selected":""}>${esc(c)}</option>`).join("")}</select></label><label>Sales invoice no.${din("finv")}</label><label>Liters<input id="fl" type="number" step="any" value="${esc(DR.flit||"")}" oninput="fIn('flit',this.value)"></label><label>Amount<input id="fa" type="number" step="any" value="${esc(DR.fam||"")}" oninput="fIn('fam',this.value)"></label><label>Product<select onchange="fProd(this.value)">${FUELS.map(o=>`<option ${prod==o?"selected":""}>${o}</option>`).join("")}</select></label><label>Price<input id="fp" type="number" step="any" value="${esc(DR.fpr!==undefined?DR.fpr:(pr||""))}" oninput="fIn('fpr',this.value)"></label></div><p><button class="btn" onclick="fuelChargeSave()">${ed?"Update":"Save"}</button>${ed?' <button class="btn g" onclick="rowCancel()">Cancel</button>':""}${fl("fchg")}</p><p style="font-size:13px;opacity:.75">Type the liters and the amount fills in, or type the amount and the liters fill in. The price comes from Price monitoring. Charge sales show on the daily report, reduce the cash for remittance, and are added to the customer's SOA.</p>${hist}</div>`},
+week(){
+ const ks=Object.keys(ARCH).sort();
+ if(!WK)WK=sundayOf(ks.some(k=>sundayOf(k)==sundayOf(TODAY))?TODAY:(ks[ks.length-1]||TODAY));
+ const days=[0,1,2,3,4,5,6].map(i=>addDays(WK,i)),end=addDays(WK,7);
+ const R=days.filter(k=>ARCH[k]).map(k=>({k,r:ARCH[k],c:calcFor(ARCH[k])}));
+ const fd=d=>new Date(d+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}),sd=d=>new Date(d+"T00:00").toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+ const head=`<div class="card noprint"><div class="row" style="padding:0"><h2 style="margin:0">Weekly sales report</h2><span style="display:flex;gap:10px"><button class="x" onclick="wkMove(-7)" aria-label="Previous week">◀</button><button class="x" onclick="wkMove(7)" aria-label="Next week">▶</button></span></div><p style="margin:12px 0 0"><b>${fd(WK)}</b> to <b>${fd(end)}</b></p><p style="margin:10px 0 0"><button class="btn g" onclick="wkNow()">This week</button> <button class="btn" onclick="print()">Print</button></p><p style="font-size:13px;opacity:.75">The week starts with the opening reading on Sunday and ends at the next Sunday's opening, which is the end of Saturday.</p></div>`;
+ if(!R.length)return head+`<div class="card"><p>No reports saved from this Sunday to the next. Use the arrows to find another week.</p></div>`;
+ const first=R[0].r,last=R[R.length-1].r;
+ const pw=first.pumps.map((p0,i)=>{let l=0,a=0;R.forEach(x=>{const q=x.c.pl[i];if(q){l+=q.l;a+=q.a}});const lp=last.pumps[i]||p0;return{p:p0.p,o:p0.o0!==undefined?p0.o0:p0.o,c:(lp.c===""?lp.o:lp.c),l,a,pr:l?a/l:p0.pr}});
+ const pt=["Diesel","Super","Unleaded"].map((k,g)=>{const rs=pw.filter(x=>x.p==k);if(!rs.length)return"";const tl=sum(rs.map(x=>x.l)),ta=sum(rs.map(x=>x.a));return `<tbody>${g?'<tr class="gap"><td colspan="6"></td></tr>':""}<tr class="hd"><td colspan="6">${k}</td></tr>${rs.map((x,n)=>`<tr><td>Pump ${n+1}</td><td>${f(x.o,3)}</td><td>${f(x.c,3)}</td><td>${f(x.l,3)}</td><td>${f(x.pr)}</td><td>${f(x.a)}</td></tr>`).join("")}<tr class="st"><td>Total ${k}</td><td></td><td></td><td>${f(tl,3)}</td><td>${tl?f(ta/tl):""}</td><td>${f(ta)}</td></tr></tbody>`}).join("");
+ const dr=days.map(k=>{const x=R.find(y=>y.k==k);return x?`<tr><td>${sd(k)}</td><td>${f(x.c.liters,3)}</td><td>${f(x.c.pump)}</td><td>${f(x.c.oil)}</td><td>${f(x.c.recv)}</td><td>${f(x.c.total)}</td><td>${f(x.c.disb)}</td><td>${f(x.c.rem)}</td><td>${f(x.c.os)}</td></tr>`:`<tr><td>${sd(k)}</td><td colspan="8" style="text-align:left;opacity:.6">No report</td></tr>`}).join("");
+ const tt=(fn,d=2)=>f(sum(R.map(fn)),d);
+ const stw=PR.map(k=>{const b=first.stock[k].b,a=sum(R.map(x=>x.r.stock[k].a)),sl=sum(R.map(x=>x.c.byP[k].l)),e=last.stock[k].e;return `<tr><td>${k}</td><td>${f(b,3)}</td><td>${f(a,3)}</td><td>${f(sl,3)}</td><td>${f(e,3)}</td><td>${f(b+a-sl-e,3)}</td></tr>`}).join("");
+ const dl=[];R.forEach(x=>x.r.disch.forEach(d=>dl.push({k:x.k,...d})));
+ return head+`<div class="card rpw"><h2>Fuel sales by pump</h2><div class="tw"><table><thead><tr><th>Pump</th><th>Opening</th><th>Closing</th><th>Liters</th><th>Avg price</th><th>Amount</th></tr></thead>${pt}<tfoot><tr><td>Total</td><td></td><td></td><td>${tt(x=>x.c.liters,3)}</td><td></td><td>${tt(x=>x.c.pump)}</td></tr></tfoot></table></div></div>
+<div class="card"><h2>Sales by day</h2><div class="tw"><table><thead><tr><th>Day</th><th>Liters</th><th>Fuel sales</th><th>Oil and lubes</th><th>Receivables</th><th>Total sales</th><th>Disbursement</th><th>Remitted</th><th>Over / short</th></tr></thead><tbody>${dr}</tbody><tfoot><tr><td>Total</td><td>${tt(x=>x.c.liters,3)}</td><td>${tt(x=>x.c.pump)}</td><td>${tt(x=>x.c.oil)}</td><td>${tt(x=>x.c.recv)}</td><td>${tt(x=>x.c.total)}</td><td>${tt(x=>x.c.disb)}</td><td>${tt(x=>x.c.rem)}</td><td>${tt(x=>x.c.os)}</td></tr></tfoot></table></div></div>
+<div class="card"><h2>Fuel stock (liters)</h2><div class="tw"><table><thead><tr><th>Product</th><th>Beginning</th><th>Added</th><th>Sales</th><th>Ending</th><th>Difference</th></tr></thead><tbody>${stw}</tbody></table></div></div>
+<div class="card"><h2>Discharge fuel</h2><div class="tw"><table><thead><tr><th>Date</th><th>Product</th><th>Liters</th><th>Cost price</th><th>Cost amount</th><th>Driver</th></tr></thead><tbody>${dl.length?dl.map(d=>`<tr><td>${sd(d.k)}</td><td>${d.p}</td><td>${f(d.q,3)}</td><td>${f(d.c)}</td><td>${f(d.q*d.c)}</td><td>${d.dr||""}</td></tr>`).join(""):'<tr><td colspan="6" style="text-align:left;opacity:.6">No discharge this week</td></tr>'}</tbody><tfoot><tr><td>Total</td><td></td><td>${f(sum(dl.map(d=>d.q)),3)}</td><td></td><td>${f(sum(dl.map(d=>d.q*d.c)))}</td><td></td></tr></tfoot></table></div></div>`},
+dash(){
+ const mm=String(CAL.m+1).padStart(2,"0"),mk=CAL.y+"-"+mm,n=new Date(CAL.y,CAL.m+1,0).getDate();
+ const rows=Object.keys(ARCH).filter(k=>k.startsWith(mk)).sort().map(k=>({k,d:+k.slice(8),c:calcFor(ARCH[k])}));
+ const isL=CAL.mt=="l",val=r=>isL?r.c.liters:r.c.total;
+ const mname=new Date(CAL.y,CAL.m,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
+ const kp=(a,b)=>`<div class="kpi"><div class="kl">${a}</div><div class="kv">${b}</div></div>`;
+ const W=420,H=230,Lm=46,Rm=12,Tm=12,Bm=26,vals=rows.map(val),mx=Math.max(1,...vals),st=Math.pow(10,Math.floor(Math.log10(mx)))/2,top=Math.ceil(mx/st)*st;
+ const X=d=>Lm+(n>1?(d-1)/(n-1):0)*(W-Lm-Rm),Y=v=>Tm+(1-v/top)*(H-Tm-Bm),lab=v=>isL||v<1000?f(v,0):f(v/1000,0)+"k";
+ let svg="";
+ if(rows.length){
+  for(let i=0;i<=4;i++){const v=top*i/4,y=Y(v);svg+=`<line x1="${Lm}" x2="${W-Rm}" y1="${y}" y2="${y}" stroke="#e1e5eb"/><text x="${Lm-6}" y="${y+3}" text-anchor="end" font-size="10" fill="#111">${lab(v)}</text>`}
+  [...new Set([1,5,10,15,20,25,n])].forEach(d=>{svg+=`<text x="${X(d)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#111">${d}</text>`});
+  svg+=`<polyline fill="none" stroke="#1a2f8a" stroke-width="2.5" stroke-linejoin="round" points="${rows.map(r=>X(r.d)+","+Y(val(r))).join(" ")}"/>`;
+  svg+=rows.map(r=>`<circle cx="${X(r.d)}" cy="${Y(val(r))}" r="4" fill="#1a2f8a" style="cursor:pointer" onclick="pick('${r.k}')"><title>${mname.split(" ")[0]} ${r.d}: ${isL?f(val(r),0)+" L":"₱"+f(val(r))}</title></circle>`).join("");
+  svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Line graph of daily ${isL?"liters sold":"sales"} for ${mname}">${svg}</svg>`;
+ }else svg=`<p>No reports for ${mname} yet. Pick a date on the calendar to create one.</p>`;
+ const first=new Date(CAL.y,CAL.m,1).getDay(),cnt=Math.ceil((first+n)/7)*7;let cells="";
+ for(let i=0;i<cnt;i++){const d=new Date(CAL.y,CAL.m,i-first+1),k=dk(d),o=d.getMonth()!==CAL.m;
+  cells+=`<button class="${o?"o ":""}${k==TODAY?"t ":""}${k==CAL.sel?"s ":""}${ARCH[k]?"r":""}" onclick="pick('${k}')" aria-label="${d.toDateString()}${ARCH[k]?", has report":""}">${d.getDate()}</button>`}
+ const MN=["January","February","March","April","May","June","July","August","September","October","November","December"],msel=`<select aria-label="Month" onchange="calM(this.value)">${MN.map((m,i)=>`<option value="${i}" ${i==CAL.m?"selected":""}>${m}</option>`).join("")}</select>`,y0=Math.min(2020,CAL.y),y1=Math.max(new Date().getFullYear()+2,CAL.y),ysel=`<select aria-label="Year" onchange="calY(this.value)">${Array.from({length:y1-y0+1},(_,i)=>y0+i).map(y=>`<option ${y==CAL.y?"selected":""}>${y}</option>`).join("")}</select>`;
+ const sd=new Date(CAL.sel+"T00:00"),sdn=sd.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+ const hasDemo=Object.values(ARCH).some(r=>r.demo);
+ const keys=Object.keys(ARCH).sort(),lr=ARCH[TODAY]?TODAY:keys[keys.length-1],R=lr?ARCH[lr]:null,c0=R?calcFor(R):null,cap=CFG.cap||10000;
+ const tag=!R?"":lr==TODAY?"today":new Date(lr+"T00:00").toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"});
+ const hr=new Date().getHours(),greet=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
+ const osl=!c0?"":c0.os<-0.005?"▼ Shortage":c0.os>0.005?"▲ Overage":"Balanced";
+ const hero=`<div class="card hero"><div class="hero-in"><div><span class="live"><i></i>Live</span><h2 style="margin:6px 0 0;font-size:22px">${greet}</h2><div id="clk" class="clk">${CLK()}</div>
+${R?`<p class="sub">Showing ${lr==TODAY?"the report for today":"the latest report, "+tag}</p><div class="kpis">${kp("Sales",peso(c0.total))}${kp("Cash to remit",peso(c0.due))}<div class="kpi ${c0.os<-0.005?"alert":""}"><div class="kl">${osl}</div><div class="kv">${peso(Math.abs(c0.os))}</div></div>${kp("Liters sold",f(c0.liters,0))}</div>`:`<p class="sub">No reports saved yet.</p>`}
+${lr!=TODAY?`<p><button class="btn" onclick="mkNew('${TODAY}')">Create today's report</button></p>`:""}</div>
+${R?`<div class="scene" onpointermove="tilt(event,this)" onpointerleave="untilt(this)"><div class="tks">${FUELS.map((k,i)=>tank(k,R.stock[k].e,i,cap)).join("")}</div><div class="cap">Fuel in the tanks, ${tag}</div></div>`:""}</div></div>`;
+ return `<div class="dgrid">${hero}<div class="mon">
+<div class="card"><h2>${mname}</h2><div class="kpis">${kp("Total sales","₱"+f(sum(rows.map(r=>r.c.total))))}${kp("Liters sold",f(sum(rows.map(r=>r.c.liters)),0))}${kp("Reports",rows.length)}${kp("Overage / shortage",f(sum(rows.map(r=>r.c.os))))}</div></div>
+<div class="card"><h2>Daily ${isL?"liters sold":"sales"}</h2><div class="seg"><button class="${isL?"":"on"}" onclick="setMt('s')">Sales (₱)</button><button class="${isL?"on":""}" onclick="setMt('l')">Liters</button></div>${svg}
+<p style="margin:14px 0 0">${hasDemo?'<button class="btn g" onclick="demoOff()">Remove demo days</button>':'<button class="btn g" onclick="demoOn()">Add demo days to preview</button>'}</p></div></div>
+<div class="card calc"><div class="cal-h">${sdn}</div><div class="cal-t"><span class="cal-sel">${msel}${ysel}</span><span style="display:flex;gap:10px"><button class="x" onclick="moveM(-1)" aria-label="Previous month">▲</button><button class="x" onclick="moveM(1)" aria-label="Next month">▼</button></span></div>
+<div class="cal-g">${["Su","Mo","Tu","We","Th","Fr","Sa"].map(x=>`<b>${x}</b>`).join("")}${cells}</div>
+<p style="font-size:13px;opacity:.75">A dot under a date means a report is saved. Click a date to open it.</p>
+${ARCH[CAL.sel]?"":`<div class="pick"><b>No report for ${sdn}.</b><p style="margin:8px 0"><button class="btn" onclick="mkNew('${CAL.sel}')">Create report</button></p><span style="font-size:13px;opacity:.75">Opening readings and starting stock come from the previous saved day.</span></div>`}</div></div>`},
+info(){return `<div class="card"><h2>Station and shift</h2><div class="grid">
+<label>Station name${inp("name",S.name,0,"text")}</label><label>Address${inp("addr",S.addr,0,"text")}</label><label>TIN${inp("tin",S.tin,0,"text")}</label>
+<label>Cashier${inp("cashier",S.cashier,0,"text")}</label><label>Shift${inp("shift",S.shift,0,"text")}</label><label>Date${inp("date",S.date,0,"date")}</label><label>Prepared by${inp("prep",S.prep,0,"text")}</label></div></div>`},
+pump(){const c=calc(),order=["Diesel","Super","Unleaded"],ri=REINST&&REINST.to==S.date,prev=Object.keys(ARCH).filter(k=>k<S.date).sort().pop();
+ const body=order.map((k,g)=>{const rows=S.pumps.map((p,i)=>({p,i})).filter(x=>x.p.p==k);if(!rows.length)return"";
+  return `<tbody>${g?'<tr class="gap"><td colspan="6"></td></tr>':""}<tr class="hd"><td colspan="6">${k}</td></tr>${rows.map((x,n)=>{const p=x.p,l=c.pl[x.i];return `<tr><td>Pump ${n+1}</td><td>${f(p.o,3)}</td><td><input type="number" step="any" value="${p.c}" onchange="setC(${x.i},this.value)"></td><td>${f(l.l,3)}</td><td>${f(p.pr)}</td><td>${f(l.a)}</td></tr>`}).join("")}<tr class="st"><td>Total ${k}</td><td></td><td></td><td>${f(c.byP[k].l,3)}</td><td></td><td>${f(c.byP[k].a)}</td></tr></tbody>`}).join("");
+ const hist=S.pumpH.length?`<h2 style="margin-top:18px">History</h2><div class="tw"><table><thead><tr><th>Date</th><th>Time</th><th>Cashier</th><th>Liters</th><th>Amount</th></tr></thead><tbody>${[...S.pumpH].reverse().map(h=>`<tr><td>${fdt(h.d)}</td><td>${esc(h.t)}</td><td>${esc(h.cn)}</td><td>${f(h.l,3)}</td><td>${f(h.a)}</td></tr>`).join("")}</tbody></table></div>`:"";
+ return `<div class="card"><div class="row" style="padding:0"><h2 style="margin:0">Pump meter readings</h2>${ri||!prev?"":`<button class="btn g" onclick="reinstate()">Reinstate ${fdt(prev)}</button>`}</div>
+${ri?`<div class="note"><b>Reinstated report: ${fdt(S.date)}.</b> Fix the closing readings, then press Save. The opening of ${fdt(REINST.from)} updates by itself. <button class="btn g" onclick="backReinst()">Back to ${fdt(REINST.from)}</button></div>`:`<p style="font-size:13px;opacity:.75;margin:8px 0 0">Wrong opening? Press Reinstate, fix the closing of the day before, then Save.</p>`}
+<div class="tw" style="margin-top:10px"><table><thead><tr><th>Pump</th><th>Opening</th><th>Closing</th><th>Liters today</th><th>Price</th><th>Amount today</th></tr></thead>${body}<tfoot><tr><td>Total</td><td></td><td></td><td>${f(c.liters,3)}</td><td></td><td>${f(c.pump)}</td></tr></tfoot></table></div>
+<div class="grid" style="margin-top:14px"><label>Cashier${csel("pcn")}</label></div><p><button class="btn" onclick="pumpSave()">Save</button>${fl("pump")}</p><p style="font-size:13px;opacity:.75">Saving makes every closing reading the new opening reading and empties the closing. Liters and amounts stay in today's report. Opening readings are edited in Settings, then Opening reading.</p>${hist}</div>`},
+cash(){const pages=[["remit","Cash remittance"],["recv","Account receivables"],["other","Other"],["dis","Disbursement"]],names={remit:"Cash remittance",recv:"Account receivables collected",other:"Other"};
+ const seg=`<div class="card noprint"><div class="seg">${pages.map(x=>`<button class="${CASHP==x[0]?"on":""}" onclick="cashPage('${x[0]}')">${x[1]}</button>`).join("")}</div></div>`;
+ const body=CASHP=="dis"?disCard():entryCard(CASHP,names[CASHP])+(CASHP=="remit"?`<div class="card"><div class="grid"><label>Night shift overage/shortage${inp("nightOS",S.nightOS)}</label></div></div>`:"");
+ return seg+body},
+oil(){const hist=S.oilH.length?`<h2 style="margin-top:18px">History</h2><div class="tw"><table><thead><tr><th>Date</th><th>Time</th><th>Cashier</th><th>Items</th><th>Amount</th></tr></thead><tbody>${[...S.oilH].reverse().map(h=>`<tr><td>${fdt(h.d)}</td><td>${esc(h.t)}</td><td>${esc(h.cn)}</td><td style="text-align:left">${esc(h.items)}</td><td>${f(h.amt)}</td></tr>`).join("")}</tbody></table></div>`:"";
+ return `<div class="card"><h2>Oil and lubes inventory</h2><div class="tw"><table><thead><tr><th>Product</th><th>Beg.</th><th>Added</th><th>Cash qty</th><th>Price</th><th>Ending</th><th>Amount today</th><th></th></tr></thead><tbody>
+${S.oils.map((o,i)=>`<tr><td>${inp(`oils.${i}.n`,o.n,0,"text")}</td><td>${inp(`oils.${i}.b`,o.b)}</td><td>${inp(`oils.${i}.a`,o.a)}</td><td>${inp(`oils.${i}.q`,o.q)}</td><td>${inp(`oils.${i}.pr`,o.pr)}</td><td>${f(o.b+o.a-o.q-o.cq,0)}</td><td>${f((+o.sa||0)+o.q*o.pr)}</td><td><button class="x" onclick="del('oils',${i})" aria-label="Remove">×</button></td></tr>`).join("")}</tbody><tfoot><tr><td>Total</td><td colspan=4></td><td></td><td>${f(calc().oil)}</td><td></td></tr></tfoot></table></div>
+<p><button class="btn g" onclick="add('oils',{n:'',b:0,a:0,q:0,cq:0,pr:0})">Add product</button></p>
+<div class="grid"><label>Cashier${csel("ocn")}</label></div><p><button class="btn" onclick="oilSave()">Save</button>${fl("oilstock")}</p><p style="font-size:13px;opacity:.75">Saving makes each ending stock the new beginning stock. Sales stay in today's report.</p>${hist}</div>`+chargeCard()},
+stock(){const c=calc();return `<div class="card"><h2>Underground stock (liters)</h2><div class="grid" style="margin-bottom:12px"><label>Cashier${csb("stockCn",S.stockCn||"")}</label></div><div class="tw"><table><thead><tr><th>Product</th><th>Beginning</th><th>Added</th><th>Sales</th><th>Ending</th><th>Difference</th></tr></thead><tbody>
+${PR.map(k=>{const s=S.stock[k],d=s.b+s.a-c.byP[k].l-s.e;return `<tr><td>${k}</td><td>${inp(`stock.${k}.b`,s.b)}</td><td>${inp(`stock.${k}.a`,s.a)}</td><td>${f(c.byP[k].l,3)}</td><td>${inp(`stock.${k}.e`,s.e)}</td><td >${f(d,3)}</td></tr>`}).join("")}</tbody></table></div><p style="color:var(--mut);font-size:13px">Difference = beginning + added − sales − ending. Negative means the tank has more fuel than the books say.</p></div>
+<div class="card"><h2>Discharge fuel</h2><div class="tw"><table><thead><tr><th>Product</th><th>Liters</th><th>Cost/L</th><th>Cost amount</th><th>Driver</th><th></th></tr></thead><tbody>
+${S.disch.map((d,i)=>`<tr><td><select onchange="set('disch.${i}.p',this.value)">${PR.map(x=>`<option ${x==d.p?"selected":""}>${x}</option>`).join("")}</select></td><td>${inp(`disch.${i}.q`,d.q)}</td><td>${inp(`disch.${i}.c`,d.c)}</td><td>${f(d.q*d.c)}</td><td>${drv(i,d.dr||"")}</td><td><button class="x" onclick="del('disch',${i})" aria-label="Remove">×</button></td></tr>`).join("")}</tbody></table></div>
+<p><button class="btn g" onclick="add('disch',{p:'Diesel',q:0,c:0})">Add delivery</button> Enter the delivered liters in "Added" above.</p></div>`},
+rep(){const c=calc(),now=new Date();
+ const g=(a,b,v,cl="")=>`<div class="g3 ${cl}"><span>${a}</span><span>${b}</span><span>${v}</span></div>`;
+ const d=new Date(S.date+"T00:00"),ds=isNaN(d)?"":d.toLocaleDateString("en-US",{month:"2-digit",day:"2-digit",year:"numeric"});
+ const stk=PR.map(k=>{const s=S.stock[k],x=s.b+s.a-c.byP[k].l-s.e;return {k,s,x}});
+ const pumpRows=["Diesel","Super","Unleaded"].map(k=>{const rs=S.pumps.map((p,i)=>({p,l:c.pl[i]})).filter(x=>x.p.p==k);if(!rs.length)return"";
+  return `<tr class="hd"><td colspan=6>${k=="Diesel"?"Diesel":"Gasoline — "+k}</td></tr>`+rs.map(x=>`<tr><td>${k}</td><td>${f(x.p.c===""?x.p.o:x.p.c,3)}</td><td>${f(x.p.o0!==undefined?x.p.o0:x.p.o,3)}</td><td>${f(x.l.l,3)}</td><td>${f(x.p.pr)}</td><td>${f(x.l.a)}</td></tr>`).join("")+`<tr class="st"><td>Sub total</td><td></td><td></td><td>${f(c.byP[k].l,3)}</td><td></td><td>${f(c.byP[k].a)}</td></tr>`}).join("");
+ const dis=sum(S.disch.map(x=>x.q*x.c));
+ return `<div class="card rp">
+<div class="top"><div class="logo"><svg class="logo-svg" viewBox="0 0 240 78" role="img" aria-label="Toink Website Developer"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14H52M33 14V46" stroke="#2b2e34" stroke-width="10"/><path d="M22 28L13 36L22 44" stroke="#2b2e34" stroke-width="6"/><path d="M24 57H42" stroke="#2b2e34" stroke-width="7"/></g><circle cx="33" cy="48" r="3.2" fill="#1f4f8f"/><circle cx="14" cy="14" r="0" fill="#1f4f8f"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><path d="M84 12V40Q84 49 93 49M76 26H96" stroke="#2b2e34"/><circle cx="121" cy="38" r="11" stroke="#f08a3c"/><path d="M149 28V49" stroke="#f08a3c"/><path d="M168 49V28M168 38Q168 28 178 28Q188 28 188 38V49" stroke="#f08a3c"/><path d="M208 49V12M226 27L208 40M213 38L228 49" stroke="#f08a3c"/></g><circle cx="149" cy="13" r="5.5" fill="#1f4f8f"/><text x="76" y="72" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="9.5" letter-spacing="3.2" fill="#2b2e34">WEBSITE DEVELOPER</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo4MWZjOGExOC05YmRlLTQ1ODMtYjcxMi0wYjRjNDQ4ODk5YTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJjDV1F8xY6O2FVuBxSSE9YAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2YmRjZjc4MS05MjU1LTRmMDQtOTFiYS1mY2ZkYjk3Njk2YmNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoXQMY+b3oVVEAPTi8YES2qwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggzyNqzWv4tGvM5Pces5HPfjcdD4XHfsGOmNeR5IxUXQqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLGtvlFG/je/pkg13tvbF/UAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBkBh2uwtzQw+Qcp9ztichFVfu/ZVBe/GW9EKL5tePYwZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQQXZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjgxZmM4YTE4LTliZGUtNDU4My1iNzEyLTBiNGM0NDg4OTlhOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjEyNWQxYTkzLTc5NzAtNDUzZi05YmIyLTNkYzlkMjNlMjgzM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDPI2rNa/i0a8zk9x6zkc9+Nx0Phcd+wY6Y15HkjFRdCqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggWNSDYlFe6+6L1HsNwOyB6vq5y2S5vWxcHXLmC/VPeviiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg1l7BIMlQ2ATfIq3lIwMMt3yZHGBragJDSNOP7jcCkFR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQMKlvQEmQBfXVYdBBNrbGMl46VOzeUt/2a6Arwm+0kpiS/srzXfqC1XDLN6c27YJWxXTRiXXkRebNpUlIwJ29jk=</c2pa:manifest></metadata></svg><div><div class="nm">${S.name}</div><div>${S.addr}</div><div>TIN: ${S.tin}</div><div>Contact No.: ${S.contact||"(000)-000-0000"}</div></div></div>
+<div class="dt"><b>Date/Time Run</b><br>${now.toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"})}<br>${now.toLocaleTimeString("en-US")}</div></div>
+<div class="dots"></div><div class="dr">DAILY REPORT</div>
+<div class="three"><span><b>Cashier Name:</b> ${S.cashier}</span><span><b>Shift:</b> ${S.shift}</span><span><b>Date:</b> ${ds}</span></div><div class="sol"></div>
+<div class="sh">SUMMARY OF REPORT</div>
+${g("PUMP SALES:","TOTAL LITERS:",f(c.liters,3))}${g("","TOTAL AMOUNT:",f(c.pump),"b")}
+${g("NON PUMP SALES:","OIL AND LUBES:",f(c.oil))}${g("","ACCESSORIES:","0.00")}${g("","FILTERS:","0.00")}${g("","UNIFORMS:","0.00","d")}
+${g("","TOTAL NON PUMP SALES:",f(c.oil),"b")}${g("","ACCOUNT RECEIVABLES:",f(c.recv))}${g("","SERVICES:",f(c.services),"d")}
+${g("TOTAL SALES AND SERVICES:","",f(c.total),"b d")}
+${g("LESS:","CHARGE SALES:",f(c.charge))}${g("","DISBURSEMENT:",f(c.disb),"d")}${g("","TOTAL SALES DEDUCTIONS:",f(c.ded),"b")}
+${g("TOTAL ACCOUNTABLE:","CASH FOR REMITTANCE:",f(c.due))}${g("","CASHIER REMITTANCE:",f(c.rem))}
+${g("","Cashier overage/shortage:",f(c.os))}${g("","Night Shift Overage/Shortage:",f(S.nightOS),"b")}
+<div class="sig"><div>CHECKED BY: ${CFG.mgr.name||""}</div><div>AUDITED BY:</div></div><div>Prepared By: ${S.prep}</div>
+<div class="sh">STOCK UNDERGROUND</div><div class="tw"><table><thead><tr><th>PRODUCT NAME</th><th>BEGINNING</th><th>ADDITIONAL</th><th>SALES</th><th>ENDING</th><th>DIFFERENCE</th></tr></thead><tbody>
+${stk.map(r=>`<tr><td>${r.k}</td><td>${f(r.s.b,3)}</td><td>${f(r.s.a,3)}</td><td>${f(c.byP[r.k].l,3)}</td><td>${f(r.s.e,3)}</td><td>${f(r.x,3)}</td></tr>`).join("")}</tbody>
+<tfoot><tr><td>TOTAL</td><td>${f(sum(stk.map(r=>r.s.b)),3)}</td><td>${f(sum(stk.map(r=>r.s.a)),3)}</td><td>${f(c.liters,3)}</td><td>${f(sum(stk.map(r=>r.s.e)),3)}</td><td>${f(sum(stk.map(r=>r.x)),3)}</td></tr></tfoot></table></div>
+<div class="pg"><div class="sh">PUMP METER READING</div><div class="tw"><table><thead><tr><th>PRODUCT</th><th>CLOSING</th><th>OPENING</th><th>LITERS</th><th>PRICE</th><th>AMOUNT</th></tr></thead><tbody>${pumpRows}</tbody>
+<tfoot><tr><td>TOTAL</td><td></td><td></td><td>${f(c.liters,3)}</td><td></td><td>${f(c.pump)}</td></tr></tfoot></table></div>
+<div class="sh">CASH REMITTANCE</div><div class="tw"><table><tbody>${c.remList.map(v=>`<tr><td>Cash</td><td>${f(v)}</td></tr>`).join("")}</tbody><tfoot><tr><td>TOTAL</td><td>${f(c.rem)}</td></tr></tfoot></table></div>
+<div class="sh">ACCOUNT RECEIVABLES</div><div class="tw"><table><tbody>${c.recvList.map(v=>`<tr><td>Cash</td><td>${f(v)}</td></tr>`).join("")}</tbody><tfoot><tr><td>TOTAL</td><td>${f(c.recv)}</td></tr></tfoot></table></div>
+<div class="sh">CASH DISBURSEMENT</div><div class="tw"><table><thead><tr><th>PARTICULARS</th><th>QTY.</th><th>UOM</th><th>PRICE</th><th>DISCOUNT</th><th>AMOUNT</th></tr></thead><tbody>${S.disbL.flatMap(e=>e.items).map(i=>`<tr><td>${esc(i.n)}</td><td>${f(i.q,0)}</td><td>${esc(i.u)}</td><td>${f(i.p)}</td><td>${f(i.dc)}</td><td>${f(i.a)}</td></tr>`).join("")}</tbody><tfoot><tr><td>TOTAL</td><td>${f(sum(S.disbL.flatMap(e=>e.items).map(i=>i.q)),0)}</td><td></td><td></td><td></td><td>${f(c.disb)}</td></tr></tfoot></table></div></div>
+<div class="pg"><div class="sh">OIL AND LUBES</div><div class="tw"><table><thead><tr><th>PRODUCT NAME</th><th>BEG.</th><th>ADDITION</th><th>CASH QTY.</th><th>ENDING</th><th>CASH AMOUNT</th></tr></thead><tbody>
+${S.oils.map(o=>{const d=od(o);return `<tr><td>${o.n}</td><td>${f(d.b)}</td><td>${f(d.a)}</td><td>${f(d.q)}</td><td>${f(d.e)}</td><td>${f(d.amt)}</td></tr>`}).join("")}</tbody>
+<tfoot><tr><td>TOTAL</td><td>${f(sum(S.oils.map(o=>od(o).b)))}</td><td>${f(sum(S.oils.map(o=>od(o).a)))}</td><td>${f(sum(S.oils.map(o=>od(o).q)))}</td><td>${f(sum(S.oils.map(o=>od(o).e)))}</td><td>${f(c.oil)}</td></tr></tfoot></table></div>
+<div class="sh">CHARGE SALES INVOICES</div><div class="tw"><table><thead><tr><th>CUSTOMER NAME</th><th>INVOICE NO.</th><th>QTY.</th><th>PARTICULARS</th><th>AMOUNT</th></tr></thead><tbody>${S.chargeL.map(e=>`<tr><td>${esc(e.cu)}</td><td>${esc(e.inv)}</td><td>${esc(e.q)}</td><td>${esc(e.pt)}</td><td>${f(e.a)}</td></tr>`).join("")}</tbody><tfoot><tr><td>TOTAL</td><td></td><td></td><td></td><td>${f(c.charge)}</td></tr></tfoot></table></div>
+<div class="sh">DISCHARGE FUEL</div><div class="tw"><table><thead><tr><th>PRODUCT NAME</th><th>QTY.</th><th>COST PRICE</th><th>COST AMOUNT</th><th>DRIVER</th></tr></thead><tbody>
+${S.disch.map(x=>`<tr><td>${x.p}</td><td>${f(x.q,3)}</td><td>${f(x.c)}</td><td>${f(x.q*x.c,3)}</td><td>${x.dr||""}</td></tr>`).join("")}</tbody>
+<tfoot><tr><td>TOTAL</td><td>${f(sum(S.disch.map(x=>x.q)),3)}</td><td></td><td>${f(dis,3)}</td><td></td></tr></tfoot></table></div></div>
+</div>`}
+};
+function render(){const m=document.getElementById("m");const hb=document.getElementById("hb");if(hb)hb.style.display=tab=="rep"?"":"none";const y=window.scrollY;closeRM();m.innerHTML=V[tab]();document.getElementById("hn").textContent=S.name;window.scrollTo(0,y)}
+nav();render();
+</script></body></html>

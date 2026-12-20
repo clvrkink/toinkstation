@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Toink Admin</title>
+<style>
+:root{--ink:#111;--acc:#1a2f8a;--sh:#d3d8e0;--red:#b3261e;--ok:#1b7f3b}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif;padding-top:env(safe-area-inset-top,0)}
+header{padding:16px 18px 4px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px}.logo-svg{height:44px;width:auto}
+h1{font-size:18px;margin:0;color:var(--acc)}small{opacity:.7}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--acc)}.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:b 1.4s infinite}@keyframes b{50%{opacity:.2}}
+nav{display:flex;gap:12px;padding:12px 18px;overflow-x:auto}
+nav button{border:0;background:#fff;color:var(--ink);padding:10px 18px;border-radius:14px;font:inherit;cursor:pointer;white-space:nowrap;box-shadow:5px 5px 12px var(--sh),-5px -5px 12px #fff}
+nav button.on{color:var(--acc);font-weight:700;box-shadow:inset 4px 4px 9px var(--sh),inset -4px -4px 9px #fff}
+main{max-width:1000px;margin:0 auto;padding:8px 18px 40px}
+.card{background:#fff;border-radius:22px;padding:20px;margin-bottom:22px;box-shadow:10px 10px 24px var(--sh),-10px -10px 24px #fff}
+h2{font-size:16px;margin:0 0 12px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+label{display:block;font-size:13px;opacity:.85}
+input,select{width:100%;margin-top:4px;padding:9px 12px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:inherit;box-shadow:inset 4px 4px 8px var(--sh),inset -4px -4px 8px #fff}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:14px;padding:10px 18px;font:inherit;cursor:pointer;box-shadow:5px 5px 12px var(--sh),-5px -5px 12px #fff}
+.btn.g{background:#fff;color:var(--acc)}.btn.r{background:#fff;color:var(--red)}
+.x{background:#fff;border:0;color:var(--acc);cursor:pointer;font-size:18px;width:36px;height:36px;border-radius:50%;box-shadow:3px 3px 7px var(--sh),-3px -3px 7px #fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kpi{border-radius:16px;padding:12px 14px;box-shadow:inset 4px 4px 9px var(--sh),inset -4px -4px 9px #fff}
+.kl{font-size:12px;opacity:.75}.kv{font-size:18px;font-weight:800;color:var(--acc);word-break:break-word}.kv.bad{color:var(--red)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.sc{border-radius:20px;padding:16px;cursor:pointer;box-shadow:6px 6px 16px var(--sh),-6px -6px 16px #fff}
+.sc h3{margin:0 0 2px;font-size:15px;color:var(--acc)}.sc .m{font-size:12px;opacity:.7;margin-bottom:10px}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 9px;border-radius:99px;box-shadow:inset 2px 2px 5px var(--sh),inset -2px -2px 5px #fff}
+.tag.ok{color:var(--ok)}.tag.no{color:var(--red)}
+.bar{height:8px;border-radius:99px;background:#e8ebf0;overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%;background:var(--acc)}.bar.low i{background:var(--red)}
+.srow{display:flex;justify-content:space-between;font-size:13px;padding:2px 0}
+.tw{overflow-x:auto;padding:4px}table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid #e8ebf0;font-variant-numeric:tabular-nums}
+th{font-size:13px;border-bottom:2px solid var(--ink)}th:first-child,td:first-child{text-align:left}
+tfoot td,.st td{font-weight:700}.hd td{font-weight:700;color:var(--acc);border-bottom:0;padding-top:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr auto;gap:.6em;padding:.3em 0}.g3 span:last-child{text-align:right;min-width:7em;font-variant-numeric:tabular-nums}
+.g3.b{font-weight:800}.g3.d{border-bottom:3px double var(--ink)}
+.sh{color:var(--acc);font-style:italic;font-weight:800;margin:1.2em 0 .3em}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;flex-wrap:wrap}
+.note{border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px;box-shadow:inset 3px 3px 8px var(--sh),inset -3px -3px 8px #fff}
+.view{font-size:11px;font-weight:800;color:#fff;background:var(--acc);border-radius:99px;padding:3px 10px}
+.ok2{font-weight:700;color:var(--acc);margin-left:10px}
+@media(max-width:600px){main{padding:6px 10px 96px}.card{padding:14px;border-radius:16px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;justify-content:space-around;gap:4px;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0));background:#fff;box-shadow:0 -8px 20px var(--sh)}
+nav button{flex:1;padding:10px 2px;font-size:12px;box-shadow:none;white-space:normal}nav button.on{box-shadow:none;background:#eef0f8}}
+@media print{header,nav,.noprint{display:none}.card{box-shadow:none}}
+</style></head><body>
+<header><div class="brand"><svg class="logo-svg" viewBox="0 0 240 78" role="img" aria-label="Toink Website Developer"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14H52M33 14V46" stroke="#2b2e34" stroke-width="10"/><path d="M22 28L13 36L22 44" stroke="#2b2e34" stroke-width="6"/><path d="M24 57H42" stroke="#2b2e34" stroke-width="7"/></g><circle cx="33" cy="48" r="3.2" fill="#1f4f8f"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"><path d="M84 12V40Q84 49 93 49M76 26H96" stroke="#2b2e34"/><circle cx="121" cy="38" r="11" stroke="#f08a3c"/><path d="M149 28V49" stroke="#f08a3c"/><path d="M168 49V28M168 38Q168 28 178 28Q188 28 188 38V49" stroke="#f08a3c"/><path d="M208 49V12M226 27L208 40M213 38L228 49" stroke="#f08a3c"/></g><circle cx="149" cy="13" r="5.5" fill="#1f4f8f"/><text x="76" y="72" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="9.5" letter-spacing="3.2" fill="#2b2e34">WEBSITE DEVELOPER</text></svg><div><h1>Toink Admin</h1><small>Owner view · stations are read-only</small></div></div><span class="live"><i></i>Live</span></header>
+<nav id="nav"></nav>
+<main id="m"></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=x=>String(x==null?"":x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f=(n,d=2)=>(+n||0).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const PR=["Diesel","Unleaded","Super"];
+const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const TODAY=dk(new Date());
+const fdt=d=>d?new Date(d+"T00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"";
+const fdl=d=>d?new Date(d+"T00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}):"";
+const ago=t=>{if(!t)return"never";const s=Math.max(0,(Date.now()-t)/1000);return s<60?"just now":s<3600?Math.floor(s/60)+" min ago":s<86400?Math.floor(s/3600)+" h ago":Math.floor(s/86400)+" d ago"};
+
+/* ---------- storage ---------- */
+let A;try{A=JSON.parse(localStorage.getItem("toink_admin"))}catch(e){}
+if(!A)A={stations:[],imported:{}};
+A.stations=A.stations||[];A.imported=A.imported||{};
+A.stationLink=A.stationLink||"Station Daily Report.html";
+const asave=()=>{try{localStorage.setItem("toink_admin",JSON.stringify(A));localStorage.setItem("toink_accounts",JSON.stringify(A.stations.filter(s=>s.user&&s.pass).map(s=>({user:s.user,pass:s.pass,code:s.code,name:s.name,addr:s.addr,tin:s.tin,mgr:s.mgr,phone:s.phone}))))}catch(e){}};
+function feeds(){const o={};for(const c in A.imported)o[c]=A.imported[c];
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("toink_feed_")){const v=JSON.parse(localStorage.getItem(k));if(v&&v.code&&(!o[v.code]||(v.updated||0)>=(o[v.code].updated||0)))o[v.code]=Object.assign({},v,{live:true})}}}catch(e){}
+ return o}
+
+/* ---------- same math as the station report ---------- */
+function calc(r){
+ const pl=r.pumps.map(p=>{const q=(p.c===""||p.c==null)?0:(+p.c||0)-(+p.o||0);return{l:(+p.sl||0)+q,a:(+p.sa||0)+q*p.pr}});
+ const byP={};PR.forEach(k=>byP[k]={l:0,a:0});
+ r.pumps.forEach((p,i)=>{if(byP[p.p]){byP[p.p].l+=pl[i].l;byP[p.p].a+=pl[i].a}});
+ const liters=sum(pl.map(x=>x.l)),pump=sum(pl.map(x=>x.a));
+ const oil=sum((r.oils||[]).map(o=>(+o.sa||0)+o.q*o.pr)),recv=sum((r.recv||[]).map(e=>+e.a||0));
+ const disb=sum((r.disbL||[]).map(e=>+e.a||0))+(+r.disb||0),services=sum((r.other||[]).map(e=>+e.a||0))+(+r.services||0);
+ const charge=sum((r.chargeL||[]).map(e=>+e.a||0))+(+r.charge||0);
+ const total=pump+oil+recv+services,ded=charge+disb,due=total-ded,rem=sum((r.remit||[]).map(e=>+e.a||0));
+ return{pl,byP,liters,pump,oil,recv,services,total,charge,disb,ded,due,rem,os:rem-due}}
+const od=o=>{const b=o.b0!==undefined?o.b0:o.b,a=(+o.aa||0)+o.a,q=(+o.sq||0)+o.q,cq=(+o.scq||0)+o.cq;return{b,a,q,e:b+a-q-cq,amt:(+o.sa||0)+o.q*o.pr}};
+
+/* ---------- state ---------- */
+let tab="dash",DD="",SEL={sid:"",date:""},EDI=null,DRA={},MSG="",DEMO_CHECK=0;
+const TABS=[["dash","Dashboard"],["rep","Reports"],["stn","Stations"],["data","Data"]];
+function nav(){$("nav").innerHTML=TABS.map(t=>`<button class="${t[0]==tab?"on":""}" onclick="go('${t[0]}')">${t[1]}</button>`).join("")}
+function go(t){tab=t;MSG="";nav();render();window.scrollTo(0,0)}
+function stDays(s,F){const fd=F[s.code];return fd&&fd.days?fd.days:{}}
+function allDates(F){const d=new Set();A.stations.forEach(s=>Object.keys(stDays(s,F)).forEach(k=>d.add(k)));return[...d].sort()}
+const kp=(a,b,cl="")=>`<div class="kpi"><div class="kl">${a}</div><div class="kv ${cl}">${b}</div></div>`;
+const tr=a=>`<tr>${a.map(x=>`<td>${x}</td>`).join("")}</tr>`;
+const tb=(h,rows,ft)=>`<div class="tw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>${ft?`<tfoot>${ft}</tfoot>`:""}</table></div>`;
+const osTxt=v=>v<-0.005?"Shortage":v>0.005?"Overage":"Balanced";
+
+/* ---------- dashboard ---------- */
+function dash(){
+ const F=feeds();
+ if(!A.stations.length)return `<div class="card"><h2>Welcome, Toink Admin</h2><p>No stations yet. Create your first station in <b>Stations</b>, or load 5 demo stations from <b>Data</b> to preview the screens.</p><p><button class="btn" onclick="go('stn');newStn()">Create a station</button> <button class="btn g" onclick="demoLoad()">Load demo stations</button></p></div>`;
+ const ds=allDates(F);if(!DD)DD=ds.includes(TODAY)?TODAY:(ds[ds.length-1]||TODAY);
+ const rows=A.stations.map(s=>{const fd=F[s.code],r=fd&&fd.days?fd.days[DD]:null;return{s,fd,r,c:r?calc(r):null}});
+ const got=rows.filter(x=>x.r);
+ const tot=k=>sum(got.map(x=>x.c[k]));
+ const cards=rows.map(({s,fd,r,c})=>{
+  const cap=(fd&&fd.cap)||10000;
+  const stock=r?PR.map(k=>{const e=(r.stock&&r.stock[k]?r.stock[k].e:0),p=Math.max(0,Math.min(1,e/cap)),low=p<.2;return `<div class="srow"><span>${k}</span><span>${f(e,0)} L · ${Math.round(p*100)}%${low?" ⚠":""}</span></div><div class="bar ${low?"low":""}"><i style="width:${p*100}%"></i></div>`}).join(""):"";
+  return `<div class="sc" onclick="openRep('${s.id}','${DD}')"><div class="row" style="padding:0"><h3>${esc(s.name)}</h3><span class="tag ${r?"ok":"no"}">${r?"Reported":"No report"}</span></div><div class="m">${esc(s.mgr||"No manager")} · ${esc(s.code)} · updated ${fd?ago(fd.updated):"never"}</div>
+  ${r?`<div class="srow"><span>Total sales</span><b>₱${f(c.total)}</b></div><div class="srow"><span>Liters sold</span><b>${f(c.liters,0)} L</b></div><div class="srow"><span>Cash to remit</span><b>₱${f(c.due)}</b></div><div class="srow"><span>${osTxt(c.os)}</span><b style="color:${c.os<-0.005?"var(--red)":"inherit"}">₱${f(Math.abs(c.os))}</b></div><div style="margin-top:10px">${stock}</div>`:`<p style="opacity:.7;margin:6px 0 0">${fd?"No saved report for this date.":"Not connected yet. Use station code <b>"+esc(s.code)+"</b> in the station app."}</p>`}</div>`}).join("");
+ const days=[];for(let i=13;i>=0;i--){const d=new Date(DD+"T00:00");d.setDate(d.getDate()-i);const k=dk(d);days.push({d:k,v:sum(A.stations.map(s=>{const r=stDays(s,F)[k];return r?calc(r).total:0}))})}
+ const mx=Math.max(1,...days.map(x=>x.v)),W=420,H=150,bw=W/days.length;
+ const chart=`<svg viewBox="0 0 ${W} ${H+22}" width="100%" role="img" aria-label="Total sales of all stations, last 14 days">${days.map((x,i)=>{const h=x.v/mx*(H-10);return `<rect x="${i*bw+3}" y="${H-h}" width="${bw-6}" height="${Math.max(h,1)}" rx="4" fill="${x.d==DD?"#1a2f8a":"#9aa6d6"}" style="cursor:pointer" onclick="DD='${x.d}';render()"><title>${fdt(x.d)}: ₱${f(x.v)}</title></rect><text x="${i*bw+bw/2}" y="${H+14}" text-anchor="middle" font-size="9" fill="#111">${+x.d.slice(8)}</text>`}).join("")}</svg>`;
+ return `<div class="card"><div class="row" style="padding:0"><h2 style="margin:0">All stations · ${fdl(DD)}</h2></div>
+ <div class="row" style="padding:10px 0"><label style="max-width:200px">Date<input type="date" value="${DD}" onchange="DD=this.value||DD;render()"></label><span><button class="btn g" onclick="DD='${ds[ds.length-1]||TODAY}';render()">Latest report</button></span></div>
+ <div class="kpis">${kp("Stations reported",got.length+" of "+rows.length)}${kp("Total sales","₱"+f(tot("total")))}${kp("Liters sold",f(tot("liters"),0))}${kp("Cash to remit","₱"+f(tot("due")))}${kp("Remitted","₱"+f(tot("rem")))}${kp("Overage / shortage","₱"+f(tot("os")),tot("os")<-0.005?"bad":"")}</div></div>
+ <div class="card"><h2>Total sales, last 14 days</h2>${chart}<p style="font-size:12px;opacity:.7;margin:6px 0 0">Tap a bar to change the date.</p></div>
+ <div class="sgrid">${cards}</div>`}
+
+/* ---------- reports (view only) ---------- */
+function openRep(sid,d){SEL={sid,date:d};tab="rep";nav();render();window.scrollTo(0,0)}
+function rep(){
+ const F=feeds();if(!A.stations.length)return `<div class="card"><p>No stations yet.</p></div>`;
+ if(!A.stations.some(s=>s.id==SEL.sid))SEL.sid=A.stations[0].id;
+ const st=A.stations.find(s=>s.id==SEL.sid),fd=F[st.code],days=fd&&fd.days?fd.days:{},keys=Object.keys(days).sort();
+ if(!days[SEL.date])SEL.date=keys[keys.length-1]||"";
+ const i=keys.indexOf(SEL.date);
+ const head=`<div class="card noprint"><div class="row" style="padding:0"><h2 style="margin:0">Station daily report</h2><span class="view">VIEW ONLY</span></div><div class="grid" style="margin-top:12px"><label>Station<select onchange="SEL.sid=this.value;SEL.date='';render()">${A.stations.map(s=>`<option value="${s.id}" ${s.id==SEL.sid?"selected":""}>${esc(s.name)}</option>`).join("")}</select></label><label>Date<select onchange="SEL.date=this.value;render()">${keys.slice().reverse().map(k=>`<option value="${k}" ${k==SEL.date?"selected":""}>${fdt(k)}</option>`).join("")||"<option>No reports</option>"}</select></label></div><p style="margin:12px 0 0"><button class="btn g" ${i>0?"":"disabled"} onclick="SEL.date='${keys[i-1]||""}';render()">◀ Earlier</button> <button class="btn g" ${i>=0&&i<keys.length-1?"":"disabled"} onclick="SEL.date='${keys[i+1]||""}';render()">Later ▶</button> <button class="btn" onclick="print()">Print</button></p></div>`;
+ if(!SEL.date)return head+`<div class="card"><p>${fd?"This station has no saved reports yet.":"This station is not connected yet. Use station code <b>"+esc(st.code)+"</b> in the station app, then press Save there."}</p></div>`;
+ const r=days[SEL.date],c=calc(r),cap=fd.cap||10000;
+ const g=(a,b,v,cl="")=>`<div class="g3 ${cl}"><span>${a}</span><span>${b}</span><span>${v}</span></div>`;
+ const stk=PR.map(k=>{const s=r.stock[k];return{k,s,x:s.b+s.a-c.byP[k].l-s.e}});
+ const pumpRows=["Diesel","Super","Unleaded"].map(k=>{const rs=r.pumps.map((p,n)=>({p,l:c.pl[n]})).filter(x=>x.p.p==k);if(!rs.length)return"";
+  return `<tr class="hd"><td colspan="6">${k}</td></tr>`+rs.map((x,n)=>tr(["Pump "+(n+1),f(x.p.c===""?x.p.o:x.p.c,3),f(x.p.o0!==undefined?x.p.o0:x.p.o,3),f(x.l.l,3),f(x.p.pr),f(x.l.a)])).join("")+`<tr class="st"><td>Sub total</td><td></td><td></td><td>${f(c.byP[k].l,3)}</td><td></td><td>${f(c.byP[k].a)}</td></tr>`}).join("");
+ const ents=l=>(l||[]).map(e=>tr([fdt(e.d),esc(e.t),esc(e.cn),f(e.a),`<span style="text-align:left">${esc(e.m)}</span>`]));
+ const dItems=(r.disbL||[]).flatMap(e=>e.items.map(x=>({...x,cn:e.cn,t:e.t})));
+ const dis=sum((r.disch||[]).map(x=>x.q*x.c));
+ return head+`<div class="card"><div class="row" style="padding:0"><div><h2 style="margin:0">${esc(r.name||st.name)}</h2><small>${esc(r.addr||st.addr)} · TIN ${esc(r.tin||st.tin)}</small></div><span class="view noprint">VIEW ONLY</span></div>
+ <p><b>Cashier:</b> ${esc(r.cashier)} &nbsp; <b>Shift:</b> ${esc(r.shift)} &nbsp; <b>Date:</b> ${fdt(r.date)}</p>
+ <div class="sh">SUMMARY OF REPORT</div>
+ ${g("PUMP SALES:","TOTAL LITERS:",f(c.liters,3))}${g("","TOTAL AMOUNT:",f(c.pump),"b")}${g("NON PUMP SALES:","OIL AND LUBES:",f(c.oil))}${g("","ACCOUNT RECEIVABLES:",f(c.recv))}${g("","SERVICES:",f(c.services),"d")}
+ ${g("TOTAL SALES AND SERVICES:","",f(c.total),"b d")}${g("LESS:","CHARGE SALES:",f(c.charge))}${g("","DISBURSEMENT:",f(c.disb),"d")}${g("","TOTAL SALES DEDUCTIONS:",f(c.ded),"b")}
+ ${g("TOTAL ACCOUNTABLE:","CASH FOR REMITTANCE:",f(c.due),"b")}${g("","CASHIER REMITTANCE:",f(c.rem))}${g("","Cashier overage/shortage:",f(c.os),"b")}${g("","Night Shift Overage/Shortage:",f(r.nightOS),"b")}
+ <p>Prepared by: ${esc(r.prep)}</p>
+ <div class="sh">STOCK UNDERGROUND</div>${tb(["Product","Beginning","Additional","Sales","Ending","Difference"],stk.map(x=>tr([x.k,f(x.s.b,3),f(x.s.a,3),f(c.byP[x.k].l,3),f(x.s.e,3),f(x.x,3)])),`<tr><td>TOTAL</td><td>${f(sum(stk.map(x=>x.s.b)),3)}</td><td>${f(sum(stk.map(x=>x.s.a)),3)}</td><td>${f(c.liters,3)}</td><td>${f(sum(stk.map(x=>x.s.e)),3)}</td><td>${f(sum(stk.map(x=>x.x)),3)}</td></tr>`)}
+ <div class="sh">PUMP METER READING</div><div class="tw"><table><thead><tr><th>Product</th><th>Closing</th><th>Opening</th><th>Liters</th><th>Price</th><th>Amount</th></tr></thead><tbody>${pumpRows}</tbody><tfoot><tr><td>TOTAL</td><td></td><td></td><td>${f(c.liters,3)}</td><td></td><td>${f(c.pump)}</td></tr></tfoot></table></div>
+ <div class="sh">CASH REMITTANCE</div>${tb(["Date","Time","Cashier","Amount","Message"],ents(r.remit),`<tr><td>TOTAL</td><td></td><td></td><td>${f(c.rem)}</td><td></td></tr>`)}
+ <div class="sh">ACCOUNT RECEIVABLES</div>${tb(["Date","Time","Cashier","Amount","Message"],ents(r.recv),`<tr><td>TOTAL</td><td></td><td></td><td>${f(c.recv)}</td><td></td></tr>`)}
+ <div class="sh">CASH DISBURSEMENT</div>${tb(["Particulars","Qty","UOM","Price","Discount","Amount"],dItems.map(x=>tr([esc(x.n),f(x.q,0),esc(x.u),f(x.p),f(x.dc),f(x.a)])),`<tr><td>TOTAL</td><td></td><td></td><td></td><td></td><td>${f(c.disb)}</td></tr>`)}
+ <div class="sh">OIL AND LUBES</div>${tb(["Product","Beg.","Addition","Cash qty","Ending","Cash amount"],(r.oils||[]).map(o=>{const d=od(o);return tr([esc(o.n),f(d.b),f(d.a),f(d.q),f(d.e),f(d.amt)])}),`<tr><td>TOTAL</td><td></td><td></td><td></td><td></td><td>${f(c.oil)}</td></tr>`)}
+ <div class="sh">CHARGE SALES INVOICES</div>${tb(["Customer","Invoice no.","Qty","Particulars","Amount"],(r.chargeL||[]).map(e=>tr([esc(e.cu),esc(e.inv),esc(e.q),esc(e.pt),f(e.a)])),`<tr><td>TOTAL</td><td></td><td></td><td></td><td>${f(c.charge)}</td></tr>`)}
+ <div class="sh">DISCHARGE FUEL</div>${tb(["Product","Qty","Cost price","Cost amount","Driver"],(r.disch||[]).map(x=>tr([x.p,f(x.q,3),f(x.c),f(x.q*x.c,3),esc(x.dr||"")])),`<tr><td>TOTAL</td><td>${f(sum((r.disch||[]).map(x=>x.q)),3)}</td><td></td><td>${f(dis,3)}</td><td></td></tr>`)}</div>
+ <div class="card noprint"><h2>Recent days · ${esc(st.name)}</h2>${tb(["Date","Sales","Liters","To remit","Over / short"],keys.slice(-14).reverse().map(k=>{const z=calc(days[k]);return `<tr style="cursor:pointer" onclick="SEL.date='${k}';render();window.scrollTo(0,0)"><td>${fdt(k)}</td><td>${f(z.total)}</td><td>${f(z.liters,0)}</td><td>${f(z.due)}</td><td>${f(z.os)}</td></tr>`}))}</div>`}
+
+/* ---------- stations (admin creates; records stay view-only) ---------- */
+const nextCode=()=>{let n=A.stations.length+1;while(A.stations.some(s=>s.code=="STN-"+n))n++;return "STN-"+n};
+function newStn(){EDI="new";DRA={code:nextCode()};render()}
+function editStn(i){EDI=i;DRA={...A.stations[i]};render()}
+function cancelStn(){EDI=null;DRA={};render()}
+function saveStn(){const o={name:(DRA.name||"").trim(),addr:(DRA.addr||"").trim(),tin:(DRA.tin||"").trim(),mgr:(DRA.mgr||"").trim(),phone:(DRA.phone||"").trim(),code:(DRA.code||"").trim().toUpperCase(),user:(DRA.user||"").trim(),pass:(DRA.pass||"").trim()};
+ if(!o.name||!o.code){MSG="Enter a station name and a station code.";render();return}
+ if(!o.user||!o.pass){MSG="Enter the manager username and password.";render();return}
+ if(A.stations.some((s,i)=>(s.user||"").toLowerCase()==o.user.toLowerCase()&&i!==EDI)){MSG="That username is already used by another station.";render();return}
+ if(A.stations.some((s,i)=>s.code==o.code&&i!==EDI)){MSG="That station code is already used.";render();return}
+ if(EDI==="new")A.stations.push({id:"s"+Date.now().toString(36)+Math.floor(Math.random()*999),...o});else A.stations[EDI]={...A.stations[EDI],...o};
+ asave();EDI=null;DRA={};MSG="Saved ✓";render()}
+function delStn(i){if(!confirm("Remove "+A.stations[i].name+" from Toink Admin? Its saved reports on the station device are not deleted."))return;A.stations.splice(i,1);asave();render()}
+const di=(k,l,ph="")=>`<label>${l}<input value="${esc(DRA[k]||"")}" placeholder="${ph}" oninput="DRA['${k}']=this.value"></label>`;
+function stn(){const F=feeds();
+ const form=EDI!==null?`<div class="card"><h2>${EDI==="new"?"Create station":"Edit station"}</h2><div class="grid">${di("name","Station name (shown in Toink Station)","Mine Station")}${di("addr","Address")}${di("tin","TIN")}${di("mgr","Manager name")}${di("phone","Manager phone")}${di("code","Station code","STN-1")}${di("user","Manager username")}${di("pass","Manager password")}</div><p style="font-size:13px;opacity:.75">The manager logs in to Toink Station with this username and password and lands in this station. The station name, address and TIN you type here become the station name in the report. Passwords are stored as plain text for now (demo).</p><p><button class="btn" onclick="saveStn()">${EDI==="new"?"Create":"Update"}</button> <button class="btn g" onclick="cancelStn()">Cancel</button>${MSG?`<span class="ok2">${esc(MSG)}</span>`:""}</p></div>`:"";
+ const list=A.stations.length?A.stations.map((s,i)=>{const fd=F[s.code],n=fd&&fd.days?Object.keys(fd.days).length:0;return `<div class="row" style="border-bottom:1px solid #e8ebf0"><div><b>${esc(s.name)}</b><br><small>${esc(s.addr)} · Manager: ${esc(s.mgr||"-")} ${s.phone?"· "+esc(s.phone):""}<br>Login: <b>${esc(s.user||"none")}</b> · Code ${esc(s.code)} · ${fd?n+" reports · updated "+ago(fd.updated)+(fd.live?" (live)":" (imported)"):"not connected yet"}</small></div><span><button class="btn g" onclick="openRep('${s.id}','')">Reports</button> <button class="btn g" onclick="editStn(${i})">Edit</button> <button class="btn r" onclick="delStn(${i})">Remove</button></span></div>`}).join(""):`<p style="opacity:.7">No stations yet.</p>`;
+ return `<div class="card"><div class="row" style="padding:0"><h2 style="margin:0">Stations</h2><span><a class="btn g" style="text-decoration:none;display:inline-block" href="${esc(A.stationLink)}" target="_blank" rel="noopener">Open Toink Station</a> <button class="btn" onclick="newStn()">Create station</button></span></div>${EDI===null&&MSG?`<p class="ok2">${esc(MSG)}</p>`:""}${list}</div>`+form}
+
+/* ---------- data: import, demo ---------- */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const OILS=[["2T BIG",95],["2T SMALL",54],["BRAKE/CLUTCH FLUID 250 ml",141],["HELIX HX3 40 1LTR",350],["RIMULA R1 1LTR",175],["SPIRAX ATF",210]];
+function demoFeed(code,name,addr,mgr,seed){
+ const R=rng(seed*977+13),days={},sc=.7+R()*.8,price={Diesel:124.9,Unleaded:90,Super:91},lay=["Diesel","Diesel","Super","Super","Super","Super","Unleaded","Unleaded","Unleaded","Unleaded"];
+ let open=lay.map((_,i)=>150000+Math.floor(R()*200000)+i*1000),tank={Diesel:6000+R()*2000,Unleaded:6000+R()*2000,Super:6000+R()*2000},oils=OILS.map(o=>({n:o[0],b:20+Math.floor(R()*50),pr:o[1]}));
+ const end=new Date(TODAY+"T00:00");
+ for(let n=13;n>=0;n--){const d=new Date(end);d.setDate(d.getDate()-n);const k=dk(d);
+  const pumps=lay.map((p,i)=>{const l=(40+R()*130)*sc*(p=="Diesel"?1.1:1),o=open[i],c=o+l;open[i]=c;return{p,o:Math.round(o*100)/100,c:Math.round(c*100)/100,pr:price[p],sl:0}});
+  const sold={Diesel:0,Unleaded:0,Super:0};pumps.forEach(p=>sold[p.p]+=p.c-p.o);
+  const stock={};["Diesel","Unleaded","Super"].forEach(p=>{const b=tank[p],add=b<3500?3000:0,e=b+add-sold[p]-(R()-.5)*8;stock[p]={b:Math.round(b),a:add,e:Math.round(e)};tank[p]=Math.round(e)});
+  const oo=oils.map(o=>{const q=Math.floor(R()*4),row={n:o.n,b:o.b,a:0,q,cq:0,pr:o.pr};o.b=Math.max(5,o.b-q);return row});
+  const r={name,addr,tin:"000-000-"+(100+seed)+"-0000",cashier:"Cashier "+seed,shift:"First",date:k,prep:mgr,pumps,remit:[],recv:[],other:[],disbL:[],chargeL:[],oils:oo,stock,disch:[],nightOS:0,services:0};
+  if(R()<.5)r.recv=[{d:k,t:"4:10 PM",cn:r.cashier,a:Math.round(200+R()*2000),m:"Collection"}];
+  if(R()<.6)r.disbL=[{d:k,t:"2:30 PM",cn:r.cashier,items:[{n:"Supplies",q:1,u:"PCS",p:Math.round(150+R()*600),dc:0,a:0}],a:0}].map(e=>{e.items[0].a=e.items[0].p;e.a=e.items[0].p;return e});
+  if(R()<.4){const a=Math.round((1500+R()*4000)*100)/100;r.chargeL=[{d:k,cu:"Charge customer",inv:String(1000+n),q:Math.round(a/124.9*100)/100,pt:"Diesel @ 124.90",a,cn:r.cashier,t:"1:00 PM"}]}
+  if(stock.Diesel.a||stock.Super.a||stock.Unleaded.a)PR.forEach(p=>{if(stock[p].a)r.disch.push({p,q:stock[p].a,c:p=="Diesel"?118:p=="Super"?86:85,dr:"Driver "+seed})});
+  const due=calc(r).due,tot=Math.round(due+(R()-.55)*260);r.remit=[{d:k,t:"9:30 PM",cn:r.cashier,a:Math.round(tot/2),m:""},{d:k,t:"10:00 PM",cn:r.cashier,a:tot-Math.round(tot/2),m:""}];
+  days[k]=r}
+ return{code,name,addr,mgr:{name:mgr},cap:10000,updated:Date.now()-seed*600000,days,demo:true}}
+function demoLoad(){
+ const L=[["DEMO-1","Toink Fuel Station - Guagua","Sto. Niño, Guagua, Pampanga","Ariel Canoy"],["DEMO-2","Toink Fuel Station - Lubao","Lubao, Pampanga","Maria Santos"],["DEMO-3","Toink Fuel Station - Sasmuan","Sasmuan, Pampanga","Jose Reyes"],["DEMO-4","Toink Fuel Station - Porac","Porac, Pampanga","Liza Bautista"],["DEMO-5","Toink Fuel Station - Floridablanca","Floridablanca, Pampanga","Ramon Cruz"]];
+ if(!A.stations.some(s=>s.code=="STN-1"))A.stations.unshift({id:"s_live1",name:"Mine Station",addr:"Sto. Niño Guagua, Pampanga",tin:"000-000-000-0000",mgr:"Ariel D. Canoy",phone:"",code:"STN-1",user:"mine",pass:"1234"});
+ L.forEach((x,i)=>{A.imported[x[0]]=demoFeed(x[0],x[1],x[2],x[3],i+1);if(!A.stations.some(s=>s.code==x[0]))A.stations.push({id:"d"+(i+1),name:x[1],addr:x[2],tin:"000-000-"+(101+i)+"-0000",mgr:x[3],phone:"",code:x[0],user:"demo"+(i+1),pass:"1234"})});
+ asave();DD="";MSG="Demo stations loaded ✓";go("dash")}
+function demoOff(){const codes=Object.keys(A.imported).filter(c=>A.imported[c].demo);codes.forEach(c=>{delete A.imported[c]});A.stations=A.stations.filter(s=>!codes.includes(s.code));asave();DD="";MSG="Demo stations removed";render()}
+function importFile(inp){const fl=inp.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const v=JSON.parse(rd.result);if(!v.code||!v.days)throw 0;A.imported[v.code]=v;
+  if(!A.stations.some(s=>s.code==v.code))A.stations.push({id:"s"+Date.now().toString(36),name:v.name||v.code,addr:v.addr||"",tin:v.tin||"",mgr:(v.mgr&&v.mgr.name)||"",phone:(v.mgr&&v.mgr.phone)||"",code:v.code});
+  asave();MSG="Imported "+Object.keys(v.days).length+" reports for "+v.code+" ✓"}catch(e){MSG="That file is not a station data file."}render()};rd.readAsText(fl)}
+function data(){const F=feeds(),codes=Object.keys(F);
+ return `<div class="card"><h2>Connect a station</h2>
+ <p><b>Same phone or browser (live):</b> when the station app and Toink Admin are opened from the same place, the admin reads the station's saved reports by itself. Make the station code in the station app match the station code you created here.</p>
+ <p><b>Different phone (manual):</b> in the station app press <i>Settings, Info, Download data for Admin</i>, then import that file below.</p>
+ <label style="max-width:360px">Import station data file<input type="file" accept=".json,application/json" onchange="importFile(this)"></label>${MSG?`<p class="ok2">${esc(MSG)}</p>`:""}</div>
+ <div class="card"><h2>Detected station data</h2>${codes.length?codes.map(c=>`<div class="row" style="border-bottom:1px solid #e8ebf0"><span><b>${esc(c)}</b> · ${esc(F[c].name||"")}<br><small>${Object.keys(F[c].days||{}).length} reports · ${F[c].live?"live from this browser":"imported"}${F[c].demo?" · demo":""} · ${ago(F[c].updated)}</small></span></div>`).join(""):"<p style=\"opacity:.7\">Nothing detected yet.</p>"}</div>
+ <div class="card"><h2>Toink Station link</h2><label style="max-width:480px">File name or address of Toink Station<input value="${esc(A.stationLink)}" onchange="A.stationLink=this.value.trim()||'Station Daily Report.html';asave();MSG='Link saved ✓';render()"></label><p style="font-size:13px;opacity:.75">For now this opens the station file saved next to Toink Admin on your phone. Keep both files in the same folder, or type the full address.</p></div>
+ <div class="card"><h2>Demo</h2><p>Load 5 demo stations with 14 days of reports each to preview the admin.</p><p><button class="btn" onclick="demoLoad()">Load demo stations</button> <button class="btn g" onclick="demoOff()">Remove demo stations</button></p><p style="font-size:13px;opacity:.75">Demo logins: <b>mine</b> (your own station, STN-1) and <b>demo1</b> to <b>demo5</b>, all with password <b>1234</b>. Everything is saved in this browser only, for now.</p></div>`}
+
+const V={dash,rep,stn,data};
+function render(){const m=$("m");const y=window.scrollY;m.innerHTML=V[tab]();window.scrollTo(0,y)}
+/* ---------- live refresh ---------- */
+let SIG="";
+function sig(){const F=feeds();return JSON.stringify(Object.keys(F).sort().map(c=>[c,F[c].updated,Object.keys(F[c].days||{}).length]))}
+function poll(){const s=sig();if(s===SIG)return;SIG=s;const a=document.activeElement;if(a&&(a.tagName=="INPUT"||a.tagName=="SELECT"))return;render()}
+setInterval(poll,3000);window.addEventListener("storage",poll);
+asave();SIG=sig();nav();render();
+</script></body></html>
